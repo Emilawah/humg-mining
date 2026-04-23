@@ -1,0 +1,14 @@
+/**** Start of imports. If edited, may not auto-convert in the playground. ****/
+var srtm = ee.Image("USGS/SRTMGL1_003");
+/***** End of imports. If edited, may not auto-convert in the playground. *****/
+// Print data details to console
+print(srtm);
+
+// Add the SRTM data to the interactive map
+Map.addLayer(srtm)
+
+// Add the data again, but with rescrited value ranges for better visualisation
+Map.addLayer(srtm, {min: 0, max: 300})
+
+// Add the data again, with value ranges, and a useful title for teh Layer tab
+Map.addLayer(srtm, {min: 0, max: 300}, 'Elevation above sea level');
