@@ -12,3 +12,15 @@ Map.addLayer(srtm, {min: 0, max: 300})
 
 // Add the data again, with value ranges, and a useful title for teh Layer tab
 Map.addLayer(srtm, {min: 0, max: 300}, 'Elevation above sea level');
+
+// Add color scale
+Map.addLayer(srtm, {min: 0, max: 300, palette: ['blue', 'yellow', 'red']}, 'Elevation above sea level');
+
+// Create hillshade and map it
+var hillshade = ee.Terrain.hillshade(srtm);
+Map.addLayer(hillshade, {min: 150, max:255}, 'Hillshade');
+
+// Calculate slope and map it 
+var slope = ee.Terrain.slope(srtm);
+Map.addLayer(slope, {min: 0, max: 15}, 'Slope')
+
