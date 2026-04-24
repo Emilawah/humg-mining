@@ -40,5 +40,10 @@ Map.addLayer(sent2,{bands:['B11','B8','B4'], min:0, max:3000}, "Vegetation augus
 Map.addLayer(sent2dry,{bands:['B11','B8','B4'], min:0, max:3000}, "Vegatation april");
 
 // Select a specific Sentinel-2 image from the archive
-var sent2dry = ee.Image("COPERNICUS/S2/20180130T000241_20180130T000235_T56HLH");
+var sent2cold = ee.Image("COPERNICUS/S2/20180130T000241_20180130T000235_T56HLH");
 
+// Vegetation analysis in April
+Map.addLayer(sent2cold,{bands:['B12','B8','B4'], min:0, max:3000}, "shortwave Infrared");
+
+// Vegetation analysis in August
+Map.addLayer(sent2cold,{bands:['B12','B8','B4'], min:0, max:3000}, "shortwave Infrared");
