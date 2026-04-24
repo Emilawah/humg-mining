@@ -19,3 +19,24 @@ var campus = /* color: #d63000 */ee.Geometry.Point([130.8680851245858, -12.37029
 
     // And let's print the image to the console.
     print("A Sentinel-2 scene:", image);
+
+
+// Define visualization parameters in a JavaScript dictionary for true colour rendering. Bands 4,3 and 2 needed for RGB.
+    var trueColour = {
+        bands: ["B4", "B3", "B2"],
+        min: 0,
+        max: 3000
+        };
+
+  // Add the image to the map, using the visualization parameters.
+  Map.addLayer(image, trueColour, "true-colour image");
+
+//Define false-colour visualization parameters.
+    var falseColour = {
+        bands: ["B8", "B4", "B3"],
+        min: 0,
+        max: 3000
+        };
+
+    // Add the image to the map, using the visualization parameters.
+    Map.addLayer(image, falseColour, "false-color composite");
