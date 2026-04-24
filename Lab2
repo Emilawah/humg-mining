@@ -1,0 +1,7 @@
+//Navigate to area of interest
+Map.setCenter(132.5685, -12.6312, 8);
+
+// Select a specific Sentinel-2 image from the archive
+var sent2 = ee.Image("COPERNICUS/S2/20180422T012719_20180422T012714_T52LHM");
+// Print image details to the Console
+print(sent2);
