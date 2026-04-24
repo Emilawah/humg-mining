@@ -40,3 +40,15 @@ var campus = /* color: #d63000 */ee.Geometry.Point([130.8680851245858, -12.37029
 
     // Add the image to the map, using the visualization parameters.
     Map.addLayer(image, falseColour, "false-color composite");
+    
+//Define variable NDVI from equation
+    var NDVI = image.expression(
+        "(NIR - RED) / (NIR + RED)",
+        {
+          RED: image.select("B4"),    //  RED
+          NIR: image.select("B8"),    // NIR
+          BLUE: image.select("B2")    // BLUE
+        });
+
+    Map.addLayer(NDVI, {min: 0, max: 1}, "NDVI");
+
