@@ -75,7 +75,10 @@ var polytech =
               "landcover": 0,
               "system:index": "0"
             })]),
-    water = /* color: #0e31ff */ee.FeatureCollection(
+    water = 
+    /* color: #0e31ff */
+    /* shown: false */
+    ee.FeatureCollection(
         [ee.Feature(
             ee.Geometry.LineString(
                 [[5.698838806928235, 45.157635809838865],
@@ -1207,7 +1210,7 @@ Map.addLayer(image, trueColour, "true-colour image");
 
 
 var bands = ['B2','B3','B4','B8'];
-var classNames = urban.merge(water).merge(forest).merge(agriculture);
+var classNames = urban.merge(water).merge(forest).merge(agriculture).merge(mountain);
 
 var training = image.select(bands).sampleRegions({
   collection: classNames,
