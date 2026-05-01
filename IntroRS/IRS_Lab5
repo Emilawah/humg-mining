@@ -2,21 +2,19 @@
 var polytech = /* color: #00ffff */ee.Geometry.Point([5.753164046171886, 45.18459069771067]),
     sent2 = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED");
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
-var image = ee.Image(sent2.
-
-    .filterDate("2017-07-01", "2020-09-30")
-
+// 1. On filtre la collection (pas besoin de ee.Image() autour, .first() s'en occupe)
+var image = sent2
     .filterBounds(polytech)
-
-    .sort("CLOUD_COVERAGE_ASSESSMENT")
-
-    .first());
+    .filterDate("2017-07-01", "2020-09-30")
+    .sort("CLOUDY_PIXEL_PERCENTAGE") 
+    .first();
     
- var trueColour = {
-        bands: ["B4", "B3", "B2"],
-        min: 0,
-        max: 3000
-        };
+// 2. Paramètres de visualisation
+var trueColour = {
+  bands: ["B4", "B3", "B2"],
+  min: 0,
+  max: 3000
+};
 
-  // Add the image to the map, using the visualization parameters.
-  Map.addLayer(image, trueColour, "true-colour image");
+// 3. Affichage
+Map.addLayer(image, trueColour, "true-colour image");
