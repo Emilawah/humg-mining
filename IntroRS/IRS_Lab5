@@ -3,6 +3,12 @@ var geometry = /* color: #00ffff */ee.Geometry.MultiPoint(),
     sent2 = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED");
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 var image = ee.Image(sent2.
-  .
-  
-  );
+
+    .filterDate("2017-07-01", "2020-09-30")
+
+    .filterBounds(campus)
+
+    .sort("CLOUD_COVERAGE_ASSESSMENT")
+
+    // Now lets select the first image out of this collection - i.e. the most cloud free image in the date range
+    .first());
