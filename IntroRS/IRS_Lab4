@@ -1,10 +1,30 @@
 /**** Start of imports. If edited, may not auto-convert in the playground. ****/
-var roi = /* color: #d63000 */ee.Geometry.Point([145.76221427170734, -16.917594356063397]),
-    sat8 = ee.ImageCollection("LANDSAT/LC08/C02/T1_TOA");
+var roi = /* color: #bb07d6 */ee.Geometry.Point([145.76221427170734, -16.917594356063397]),
+    sat8 = ee.ImageCollection("LANDSAT/LC08/C02/T1_TOA"),
+    urban = /* color: #d63000 */ee.FeatureCollection([]),
+    water = /* color: #98ff00 */ee.FeatureCollection(
+        [ee.Feature(
+            ee.Geometry.Point([145.76922060010227, -16.918575850039502]),
+            {
+              "landcover": 1,
+              "system:index": "0"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([145.75308443066868, -16.93762576931062]),
+            {
+              "landcover": 1,
+              "system:index": "1"
+            })]),
+    forest = /* color: #0b4a8b */ee.FeatureCollection([]),
+    agriculture = /* color: #ffc82d */ee.FeatureCollection([]);
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
-var image = ee.Image(ee.ImageCollectionImageCollection('LANDSAT/LC08/C01/T1_SR')
-    .(roi)
-    .('2016-05-01', '2016-06-30')
-    .sort('CLOUD_COVER')
-    .first());
-Map.addLayer(image, {bands : ['B4', 'B3', 'B2'], min : 00, max : 3000}, 'Vraie image couleur');
+// On utilise la Collection 2 (C02) car la Collection 1 n'existe plus
+var image = ee.ImageCollection('LANDSAT/LC08/C02/T1_L2')
+  .filterBounds(roi)
+  .filterDate('2016-05-01', '2016-06-30')
+  .sort('CLOUD_COVER')
+  .first();
+
+// Attention : les valeurs de la Collection 2 sont différentes. 
+// On ajuste le 'max' à 20000 pour que l'image ne soit pas toute blanche ou noire.
+Map.addLayer(image, {bands: ['SR_B4', 'SR_B3', 'SR_B2'], min: 0, max: 20000}, 'Vraie image');
