@@ -618,6 +618,8 @@ var image = ee.ImageCollection('LANDSAT/LC08/C02/T1_L2')
 Map.addLayer(image, {bands: ['SR_B4', 'SR_B3', 'SR_B2'], min: 0, max: 20000}, 'Vraie image');
 
 var bands = ['SR_B2', 'SR_B3', 'SR_B4', 'SR_B5', 'SR_B6', 'SR_B7'];
+var classNames = urban.merge(water).merge(forest).merge(agriculture);
+print(classNames)
 
 var training = image.select(bands).sampleRegions({
   collection: classNames,
