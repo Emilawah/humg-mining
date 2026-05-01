@@ -1229,7 +1229,7 @@ var classified = image.select(bands).clip(classNames.geometry().buffer(5000)).cl
 //Run the classification
 
 //Display classification
-Map.centerObject(classNames, 11);
+Map.centerObject(classNames, 12);
 Map.addLayer(classified,
 {min: 0, max: 4, palette: ['red', 'blue', 'green','yellow', 'gray']},
 'classification');
