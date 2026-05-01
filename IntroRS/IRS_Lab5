@@ -1,14 +1,15 @@
 /**** Start of imports. If edited, may not auto-convert in the playground. ****/
-var geometry = /* color: #00ffff */ee.Geometry.MultiPoint(),
+var polytech = /* color: #00ffff */ee.Geometry.Point([5.753164046171886, 45.18459069771067]),
     sent2 = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED");
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 var image = ee.Image(sent2.
 
     .filterDate("2017-07-01", "2020-09-30")
 
-    .filterBounds(campus)
+    .filterBounds(polytech)
 
     .sort("CLOUD_COVERAGE_ASSESSMENT")
 
-    // Now lets select the first image out of this collection - i.e. the most cloud free image in the date range
     .first());
+    
+  Map.addLayer()
