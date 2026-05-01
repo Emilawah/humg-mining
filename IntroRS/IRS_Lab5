@@ -500,3 +500,4 @@ var trueColour = {
 // 3. Affichage
 Map.addLayer(image, trueColour, "true-colour image");
 
+
