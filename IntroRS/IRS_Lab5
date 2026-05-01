@@ -1217,7 +1217,7 @@ var training = image.select(bands).sampleRegions({
   properties: ['landcover'],
   scale: 30
 });
-print(training);
+//print(training);
 
 var classifier = ee.Classifier.smileRandomForest(100).train({
   features: training,
