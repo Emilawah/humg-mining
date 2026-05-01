@@ -1212,7 +1212,7 @@ var training = image.select(bands).sampleRegions({
 });
 
 // 4. Entraînement du classificateur
-var classifier = ee.Classifier.smileRandomForest(100).train({
+var classifier = ee.Classifier.smileRandomForest(50).train({
   features: training,
   classProperty: 'landcover',
   inputProperties: bands
