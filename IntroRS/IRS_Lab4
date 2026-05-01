@@ -1,0 +1,9 @@
+/**** Start of imports. If edited, may not auto-convert in the playground. ****/
+var roi = /* color: #d63000 */ee.Geometry.Point([145.76221427170734, -16.917594356063397]);
+/***** End of imports. If edited, may not auto-convert in the playground. *****/
+image var = ee..Image(ee.ImageCollectionImageCollection('LANDSAT/LC08/C01/T1_SR')
+    .(roi)
+    .('2016-05-01', '2016-06-30')
+    .sort('CLOUD_COVER')
+    .first());
+Map.addLayer(image, {bands : ['B4', 'B3', 'B2'], min : 00, max : 3000}, 'Vraie image couleur');
