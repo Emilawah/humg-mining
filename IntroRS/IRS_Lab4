@@ -627,3 +627,18 @@ var training = image.select(bands).sampleRegions({
   scale: 30
 });
 print(training);
+
+var classifier = ee.Classifier.smileRandomForest(100).train({
+  features: training,
+  classProperty: 'landcover',
+  inputProperties: bands
+});
+
+//Run the classification
+var classified = image.select(bands).classify(classifier);
+
+//Display classification
+Map.centerObject(classNames, 11);
+Map.addLayer(classified,
+{min: 0, max: 3, palette: ['red', 'blue', 'green','yellow']},
+'classification');
