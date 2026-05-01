@@ -1191,46 +1191,43 @@ var polytech =
               "system:index": "32"
             })]);
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
-// 1. On filtre la collection (pas besoin de ee.Image() autour, .first() s'en occupe)
+// 1. Sélection de l'image
 var image = sent2
     .filterBounds(polytech)
     .filterDate("2017-07-01", "2020-09-30")
     .sort("CLOUDY_PIXEL_PERCENTAGE") 
     .first();
-    
-// 2. Paramètres de visualisation
-var trueColour = {
-  bands: ["B4", "B3", "B2"],
-  min: 0,
-  max: 3000
-};
 
-// 3. Affichage
-Map.addLayer(image, trueColour, "true-colour image");
+// 2. Préparation des données (on utilise plus de bandes pour plus de précision)
+var bands = ['B2', 'B3', 'B4', 'B8', 'B11', 'B12'];
 
-
-var bands = ['B2','B3','B4','B8'];
+// FUSION de toutes les classes (n'oublie pas 'mountain')
 var classNames = urban.merge(water).merge(forest).merge(agriculture).merge(mountain);
 
+// 3. Échantillonnage (On augmente le scale à 20 ou 30 pour éviter l'erreur "Too Large")
 var training = image.select(bands).sampleRegions({
   collection: classNames,
   properties: ['landcover'],
   scale: 20
 });
-//print(training);
 
+// 4. Entraînement du classificateur
 var classifier = ee.Classifier.smileRandomForest(100).train({
   features: training,
   classProperty: 'landcover',
   inputProperties: bands
 });
 
+// 5. Exécution de la classification (On "clippe" sur la zone pour économiser la mémoire)
 var classified = image.select(bands).clip(classNames.geometry().buffer(5000)).classify(classifier);
-//Run the classification
 
-//Display classification
+// 6. Affichage
 Map.centerObject(classNames, 12);
-Map.addLayer(classified,
-{min: 0, max: 4, palette: ['red', 'blue', 'green','yellow', 'gray']},
-'classification');
 
+// Image d'origine
+Map.addLayer(image, {bands: ["B4", "B3", "B2"], min: 0, max: 3000}, "Image Sentinel-2");
+
+// Résultat de la classification
+Map.addLayer(classified,
+  {min: 0, max: 4, palette: ['red', 'blue', 'green', 'yellow', 'gray']},
+  'Classification Finale');
