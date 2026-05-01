@@ -1,7 +1,13 @@
 /**** Start of imports. If edited, may not auto-convert in the playground. ****/
-var polytech = /* color: #00ffff */ee.Geometry.Point([5.753164046171886, 45.18459069771067]),
+var polytech = 
+    /* color: #00ffff */
+    /* shown: false */
+    ee.Geometry.Point([5.753164046171886, 45.18459069771067]),
     sent2 = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
-    urban = /* color: #bf04c2 */ee.FeatureCollection(
+    urban = 
+    /* color: #bf04c2 */
+    /* shown: false */
+    ee.FeatureCollection(
         [ee.Feature(
             ee.Geometry.Polygon(
                 [[[5.706116881769394, 45.11848245809269],
@@ -69,7 +75,10 @@ var polytech = /* color: #00ffff */ee.Geometry.Point([5.753164046171886, 45.1845
               "landcover": 0,
               "system:index": "0"
             })]),
-    water = /* color: #0e31ff */ee.FeatureCollection(
+    water = 
+    /* color: #0e31ff */
+    /* shown: false */
+    ee.FeatureCollection(
         [ee.Feature(
             ee.Geometry.LineString(
                 [[5.698838806928235, 45.157635809838865],
@@ -438,6 +447,138 @@ var polytech = /* color: #00ffff */ee.Geometry.Point([5.753164046171886, 45.1845
             {
               "landcover": 2,
               "system:index": "43"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([5.56710331436844, 45.14935585168095]),
+            {
+              "landcover": 2,
+              "system:index": "44"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([5.569506573645784, 45.16025075891422]),
+            {
+              "landcover": 2,
+              "system:index": "45"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([5.725375103919221, 45.12828645813698]),
+            {
+              "landcover": 2,
+              "system:index": "46"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([5.639887738196565, 45.13337288664154]),
+            {
+              "landcover": 2,
+              "system:index": "47"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([5.86373417374344, 45.12174609780997]),
+            {
+              "landcover": 2,
+              "system:index": "48"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([5.844164776770784, 45.11690090301234]),
+            {
+              "landcover": 2,
+              "system:index": "49"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([5.882273602454378, 45.160008672493774]),
+            {
+              "landcover": 2,
+              "system:index": "50"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([5.903216290442659, 45.165334336137626]),
+            {
+              "landcover": 2,
+              "system:index": "51"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([5.84450809952469, 45.18179233080466]),
+            {
+              "landcover": 2,
+              "system:index": "52"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([5.803996014563753, 45.12513748936032]),
+            {
+              "landcover": 2,
+              "system:index": "53"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([5.819102215735628, 45.13676358697014]),
+            {
+              "landcover": 2,
+              "system:index": "54"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([5.827341961829378, 45.15201924357498]),
+            {
+              "landcover": 2,
+              "system:index": "55"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([5.650530743567659, 45.15250348327482]),
+            {
+              "landcover": 2,
+              "system:index": "56"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([5.636797833411409, 45.10866312759617]),
+            {
+              "landcover": 2,
+              "system:index": "57"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([5.862360882727815, 45.109390037963074]),
+            {
+              "landcover": 2,
+              "system:index": "58"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([5.884333538977815, 45.1546825110084]),
+            {
+              "landcover": 2,
+              "system:index": "59"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([5.899096417395784, 45.1938907631197]),
+            {
+              "landcover": 2,
+              "system:index": "60"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([5.76760380264969, 45.238386698807574]),
+            {
+              "landcover": 2,
+              "system:index": "61"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([5.786143231360628, 45.25240668273467]),
+            {
+              "landcover": 2,
+              "system:index": "62"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([5.760737347571565, 45.25699868368724]),
+            {
+              "landcover": 2,
+              "system:index": "63"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([5.721598553626253, 45.26545666080942]),
+            {
+              "landcover": 2,
+              "system:index": "64"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([5.711642193762971, 45.26569829878436]),
+            {
+              "landcover": 2,
+              "system:index": "65"
             })]),
     agriculture = /* color: #ffc91c */ee.FeatureCollection(
         [ee.Feature(
@@ -481,6 +622,66 @@ var polytech = /* color: #00ffff */ee.Geometry.Point([5.753164046171886, 45.1845
             {
               "landcover": 3,
               "system:index": "6"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([5.721255230872346, 45.22617682591728]),
+            {
+              "landcover": 3,
+              "system:index": "7"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([5.721255230872346, 45.236936158155835]),
+            {
+              "landcover": 3,
+              "system:index": "8"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([5.721598553626253, 45.24539712328754]),
+            {
+              "landcover": 3,
+              "system:index": "9"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([5.7228001832649245, 45.254219359046864]),
+            {
+              "landcover": 3,
+              "system:index": "10"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([5.775671887366487, 45.254340202077195]),
+            {
+              "landcover": 3,
+              "system:index": "11"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([5.630447315099074, 45.18042647512207]),
+            {
+              "landcover": 3,
+              "system:index": "12"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([5.62306587589009, 45.166751823943294]),
+            {
+              "landcover": 3,
+              "system:index": "13"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([5.633880542638137, 45.17619131470313]),
+            {
+              "landcover": 3,
+              "system:index": "14"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([5.778355889752911, 45.14348406670453]),
+            {
+              "landcover": 3,
+              "system:index": "15"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([5.761555532519158, 45.12942137863811]),
+            {
+              "landcover": 3,
+              "system:index": "16"
             })]);
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 // 1. On filtre la collection (pas besoin de ee.Image() autour, .first() s'en occupe)
@@ -501,13 +702,13 @@ var trueColour = {
 Map.addLayer(image, trueColour, "true-colour image");
 
 
-var bands = ['B2','B3','B4'];
+var bands = ['B2','B3','B4','B8'];
 var classNames = urban.merge(water).merge(forest).merge(agriculture);
 
 var training = image.select(bands).sampleRegions({
   collection: classNames,
   properties: ['landcover'],
-  scale: 30
+  scale: 10
 });
 print(training);
 
