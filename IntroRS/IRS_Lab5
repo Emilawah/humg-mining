@@ -4,10 +4,7 @@ var polytech =
     /* shown: false */
     ee.Geometry.Point([5.753164046171886, 45.18459069771067]),
     sent2 = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
-    urban = 
-    /* color: #bf04c2 */
-    /* shown: false */
-    ee.FeatureCollection(
+    urban = /* color: #bf04c2 */ee.FeatureCollection(
         [ee.Feature(
             ee.Geometry.Polygon(
                 [[[5.706116881769394, 45.11848245809269],
@@ -75,10 +72,7 @@ var polytech =
               "landcover": 0,
               "system:index": "0"
             })]),
-    water = 
-    /* color: #0e31ff */
-    /* shown: false */
-    ee.FeatureCollection(
+    water = /* color: #0e31ff */ee.FeatureCollection(
         [ee.Feature(
             ee.Geometry.LineString(
                 [[5.698838806928235, 45.157635809838865],
@@ -314,10 +308,7 @@ var polytech =
               "landcover": 1,
               "system:index": "28"
             })]),
-    forest = 
-    /* color: #00ff00 */
-    /* shown: false */
-    ee.FeatureCollection(
+    forest = /* color: #00ff00 */ee.FeatureCollection(
         [ee.Feature(
             ee.Geometry.Point([5.807626951325648, 45.15716257789878]),
             {
@@ -750,10 +741,7 @@ var polytech =
               "landcover": 2,
               "system:index": "67"
             })]),
-    agriculture = 
-    /* color: #ffc91c */
-    /* shown: false */
-    ee.FeatureCollection(
+    agriculture = /* color: #ffc91c */ee.FeatureCollection(
         [ee.Feature(
             ee.Geometry.Point([5.804248295199255, 45.19828058245331]),
             {
@@ -926,50 +914,115 @@ var polytech =
             })]),
     mountain = 
     /* color: #999999 */
-    /* shown: false */
+    /* displayProperties: [
+      {
+        "type": "polygon"
+      },
+      {
+        "type": "polygon"
+      },
+      {
+        "type": "polygon"
+      },
+      {
+        "type": "marker"
+      },
+      {
+        "type": "marker"
+      },
+      {
+        "type": "marker"
+      },
+      {
+        "type": "marker"
+      },
+      {
+        "type": "marker"
+      },
+      {
+        "type": "marker"
+      },
+      {
+        "type": "marker"
+      },
+      {
+        "type": "marker"
+      },
+      {
+        "type": "marker"
+      },
+      {
+        "type": "marker"
+      },
+      {
+        "type": "marker"
+      },
+      {
+        "type": "marker"
+      },
+      {
+        "type": "marker"
+      },
+      {
+        "type": "marker"
+      },
+      {
+        "type": "marker"
+      },
+      {
+        "type": "marker"
+      },
+      {
+        "type": "marker"
+      },
+      {
+        "type": "marker"
+      },
+      {
+        "type": "marker"
+      },
+      {
+        "type": "marker"
+      },
+      {
+        "type": "marker"
+      },
+      {
+        "type": "marker"
+      },
+      {
+        "type": "marker"
+      },
+      {
+        "type": "marker"
+      },
+      {
+        "type": "marker"
+      },
+      {
+        "type": "marker"
+      },
+      {
+        "type": "marker"
+      },
+      {
+        "type": "marker"
+      },
+      {
+        "type": "rectangle"
+      },
+      {
+        "type": "rectangle"
+      },
+      {
+        "type": "rectangle"
+      },
+      {
+        "type": "rectangle"
+      }
+    ] */
     ee.FeatureCollection(
         [ee.Feature(
-            ee.Geometry.Polygon(
-                [[[6.014329776821521, 45.141752323478286],
-                  [6.028749332485583, 45.15482770631859],
-                  [6.005403385219958, 45.16402710365876],
-                  [6.007463321743396, 45.170804656537875],
-                  [6.008149967251208, 45.19210028706664],
-                  [6.032869205532458, 45.219192296615596],
-                  [6.009523258266833, 45.214839093836936],
-                  [5.990983829555896, 45.20951806008543],
-                  [5.977250919399646, 45.205647904666726],
-                  [5.977937564907458, 45.19693909221608],
-                  [5.971071109829333, 45.1858092252748],
-                  [5.951158390102771, 45.1751612289785],
-                  [5.931932315884021, 45.1751612289785],
-                  [5.921632633266833, 45.15918550073268]]]),
-            {
-              "landcover": 4,
-              "system:index": "0"
-            }),
-        ee.Feature(
-            ee.Geometry.Polygon(
-                [[[6.147539005337146, 45.08457285890247],
-                  [6.154405460415271, 45.10105417324963],
-                  [6.190111026821521, 45.12237587263026],
-                  [6.199724063930896, 45.15434348636728],
-                  [6.191484317837146, 45.18435734303951],
-                  [6.188051090298083, 45.21677389177084],
-                  [6.163331852016833, 45.22015962975314],
-                  [6.137925968227771, 45.20516411672481],
-                  [6.122819767055896, 45.19645523021577],
-                  [6.100847110805896, 45.19597136410111],
-                  [6.082994327602771, 45.177581402997745],
-                  [6.089860782680896, 45.17128873659992],
-                  [6.133806095180896, 45.17128873659992],
-                  [6.103593692837146, 45.141752323478286],
-                  [6.097413883266833, 45.124798288997546]]]),
-            {
-              "landcover": 4,
-              "system:index": "1"
-            }),
-        ee.Feature(
             ee.Geometry.Polygon(
                 [[[5.759418668219771, 45.235392955845896],
                   [5.7707483190986775, 45.238294078906996],
@@ -980,7 +1033,7 @@ var polytech =
                   [5.809543790290084, 45.267780422448254]]]),
             {
               "landcover": 4,
-              "system:index": "2"
+              "system:index": "0"
             }),
         ee.Feature(
             ee.Geometry.Polygon(
@@ -993,7 +1046,7 @@ var polytech =
                   [5.804737271735396, 45.26536408504401]]]),
             {
               "landcover": 4,
-              "system:index": "3"
+              "system:index": "1"
             }),
         ee.Feature(
             ee.Geometry.Polygon(
@@ -1020,175 +1073,215 @@ var polytech =
                   [5.636248390185932, 45.15083202488914]]]),
             {
               "landcover": 4,
-              "system:index": "4"
+              "system:index": "2"
             }),
         ee.Feature(
             ee.Geometry.Point([5.738408772657344, 45.218041181254975]),
             {
               "landcover": 4,
-              "system:index": "5"
+              "system:index": "3"
             }),
         ee.Feature(
             ee.Geometry.Point([5.741541592786739, 45.218948074913285]),
             {
               "landcover": 4,
-              "system:index": "6"
+              "system:index": "4"
             }),
         ee.Feature(
             ee.Geometry.Point([5.733461946686611, 45.2163482743923]),
             {
               "landcover": 4,
-              "system:index": "7"
+              "system:index": "5"
             }),
         ee.Feature(
             ee.Geometry.Point([5.8111597701637585, 45.266741477878114]),
             {
               "landcover": 4,
-              "system:index": "8"
+              "system:index": "6"
             }),
         ee.Feature(
             ee.Geometry.Point([5.820086161765321, 45.267526779761425]),
             {
               "landcover": 4,
-              "system:index": "9"
+              "system:index": "7"
             }),
         ee.Feature(
             ee.Geometry.Point([5.908863924148036, 45.04017846034253]),
             {
               "landcover": 4,
-              "system:index": "10"
+              "system:index": "8"
             }),
         ee.Feature(
             ee.Geometry.Point([5.933926485183192, 45.03945066906658]),
             {
               "landcover": 4,
-              "system:index": "11"
+              "system:index": "9"
             }),
         ee.Feature(
             ee.Geometry.Point([5.948346040847254, 45.03945066906658]),
             {
               "landcover": 4,
-              "system:index": "12"
+              "system:index": "10"
             }),
         ee.Feature(
             ee.Geometry.Point([5.925343416335536, 45.03314275688773]),
             {
               "landcover": 4,
-              "system:index": "13"
+              "system:index": "11"
             }),
         ee.Feature(
             ee.Geometry.Point([5.895131013991786, 45.03314275688773]),
             {
               "landcover": 4,
-              "system:index": "14"
+              "system:index": "12"
             }),
         ee.Feature(
             ee.Geometry.Point([5.958989046218348, 45.06952499182032]),
             {
               "landcover": 4,
-              "system:index": "15"
+              "system:index": "13"
             }),
         ee.Feature(
             ee.Geometry.Point([5.937016389968348, 45.07340439754964]),
             {
               "landcover": 4,
-              "system:index": "16"
+              "system:index": "14"
             }),
         ee.Feature(
             ee.Geometry.Point([5.961048982741786, 45.088919387224]),
             {
               "landcover": 4,
-              "system:index": "17"
+              "system:index": "15"
             }),
         ee.Feature(
             ee.Geometry.Point([5.969975374343348, 45.099098809513066]),
             {
               "landcover": 4,
-              "system:index": "18"
+              "system:index": "16"
             }),
         ee.Feature(
             ee.Geometry.Point([5.938733003737879, 45.0644328721851]),
             {
               "landcover": 4,
-              "system:index": "19"
+              "system:index": "17"
             }),
         ee.Feature(
             ee.Geometry.Point([6.104214571120692, 45.06394788475225]),
             {
               "landcover": 4,
-              "system:index": "20"
+              "system:index": "18"
             }),
         ee.Feature(
             ee.Geometry.Point([6.080181978347254, 45.090858464693675]),
             {
               "landcover": 4,
-              "system:index": "21"
+              "system:index": "19"
             }),
         ee.Feature(
             ee.Geometry.Point([6.047566316726161, 45.09861411626267]),
             {
               "landcover": 4,
-              "system:index": "22"
+              "system:index": "20"
             }),
         ee.Feature(
             ee.Geometry.Point([6.109880729772046, 45.099875063018395]),
             {
               "landcover": 4,
-              "system:index": "23"
+              "system:index": "21"
             }),
         ee.Feature(
             ee.Geometry.Point([6.170488736001802, 45.0829085817984]),
             {
               "landcover": 4,
-              "system:index": "24"
+              "system:index": "22"
             }),
         ee.Feature(
             ee.Geometry.Point([6.170832058755709, 45.09842099069241]),
             {
               "landcover": 4,
-              "system:index": "25"
+              "system:index": "23"
             }),
         ee.Feature(
             ee.Geometry.Point([6.206194302408052, 45.09502801125998]),
             {
               "landcover": 4,
-              "system:index": "26"
+              "system:index": "24"
             }),
         ee.Feature(
             ee.Geometry.Point([5.916018440250315, 45.0326586319812]),
             {
               "landcover": 4,
-              "system:index": "27"
+              "system:index": "25"
             }),
         ee.Feature(
             ee.Geometry.Point([5.928720397911431, 45.131776091954]),
             {
               "landcover": 4,
-              "system:index": "28"
+              "system:index": "26"
             }),
         ee.Feature(
             ee.Geometry.Point([5.89679138179815, 45.119906720867505]),
             {
               "landcover": 4,
-              "system:index": "29"
+              "system:index": "27"
             }),
         ee.Feature(
             ee.Geometry.Point([5.883401794395806, 45.1107002021896]),
             {
               "landcover": 4,
-              "system:index": "30"
+              "system:index": "28"
             }),
         ee.Feature(
             ee.Geometry.Point([5.875162048302056, 45.125236131748764]),
             {
               "landcover": 4,
-              "system:index": "31"
+              "system:index": "29"
             }),
         ee.Feature(
             ee.Geometry.Point([5.948633117637994, 45.14243219820289]),
             {
               "landcover": 4,
+              "system:index": "30"
+            }),
+        ee.Feature(
+            ee.Geometry.Polygon(
+                [[[5.953724711405157, 45.1729303615927],
+                  [5.953724711405157, 45.15840658856523],
+                  [5.990803568827032, 45.15840658856523],
+                  [5.990803568827032, 45.1729303615927]]], null, false),
+            {
+              "landcover": 4,
+              "system:index": "31"
+            }),
+        ee.Feature(
+            ee.Geometry.Polygon(
+                [[[6.115773051248907, 45.155985599718136],
+                  [6.115773051248907, 45.130316794102924],
+                  [6.172077982889532, 45.130316794102924],
+                  [6.172077982889532, 45.155985599718136]]], null, false),
+            {
+              "landcover": 4,
               "system:index": "32"
+            }),
+        ee.Feature(
+            ee.Geometry.Polygon(
+                [[[6.041615336405157, 45.24355986230889],
+                  [6.041615336405157, 45.233889772304906],
+                  [6.06152805613172, 45.233889772304906],
+                  [6.06152805613172, 45.24355986230889]]], null, false),
+            {
+              "landcover": 4,
+              "system:index": "33"
+            }),
+        ee.Feature(
+            ee.Geometry.Polygon(
+                [[[6.073201029764532, 45.108513452902706],
+                  [6.073201029764532, 45.08670177998707],
+                  [6.124012797342657, 45.08670177998707],
+                  [6.124012797342657, 45.108513452902706]]], null, false),
+            {
+              "landcover": 4,
+              "system:index": "34"
             })]);
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 // 1. Sélection de l'image
@@ -1222,7 +1315,7 @@ var classifier = ee.Classifier.smileRandomForest(50).train({
 var classified = image.select(bands).clip(classNames.geometry().buffer(5000)).classify(classifier);
 
 // 6. Affichage
-Map.centerObject(classNames, 12);
+Map.centerObject(classNames, 11);
 
 // Image d'origine
 Map.addLayer(image, {bands: ["B4", "B3", "B2"], min: 0, max: 3000}, "Image Sentinel-2");
