@@ -504,3 +504,25 @@ Map.addLayer(image, trueColour, "true-colour image");
 var bands = ['B2','B3','B4'];
 var classNames = urban.merge(water).merge(forest).merge(agriculture);
 
+var training = image.select(bands).sampleRegions({
+  collection: classNames,
+  properties: ['landcover'],
+  scale: 30
+});
+print(training);
+
+var classifier = ee.Classifier.smileRandomForest(100).train({
+  features: training,
+  classProperty: 'landcover',
+  inputProperties: bands
+});
+
+//Run the classification
+var classified = image.select(bands).classify(classifier);
+
+//Display classification
+Map.centerObject(classNames, 11);
+Map.addLayer(classified,
+{min: 0, max: 3, palette: ['red', 'blue', 'green','yellow']},
+'classification');
+
