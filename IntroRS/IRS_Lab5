@@ -1291,36 +1291,37 @@ var image = sent2
     .sort("CLOUDY_PIXEL_PERCENTAGE") 
     .first();
 
-// 2. Préparation des données (on utilise plus de bandes pour plus de précision)
+// 2. Préparation des données (Bandes spectrales)
 var bands = ['B2', 'B3', 'B4', 'B8', 'B11', 'B12'];
 
-// FUSION de toutes les classes (n'oublie pas 'mountain')
+// FUSION de toutes les classes (Vérifie bien que 'mountain' est dans tes imports)
 var classNames = urban.merge(water).merge(forest).merge(agriculture).merge(mountain);
 
-// 3. Échantillonnage (On augmente le scale à 20 ou 30 pour éviter l'erreur "Too Large")
+// 3. Échantillonnage (On utilise scale: 30 pour la stabilité du calcul)
 var training = image.select(bands).sampleRegions({
   collection: classNames,
   properties: ['landcover'],
-  scale: 20
+  scale: 30,
+  tileScale: 16 // Aide à éviter l'erreur "Too Large"
 });
 
-// 4. Entraînement du classificateur
+// 4. Entraînement du classificateur (Random Forest)
 var classifier = ee.Classifier.smileRandomForest(50).train({
   features: training,
   classProperty: 'landcover',
   inputProperties: bands
 });
 
-// 5. Exécution de la classification (On "clippe" sur la zone pour économiser la mémoire)
-// On enlève le .clip(...) pour simplifier le calcul
+// 5. CRÉATION DE LA CLASSIFICATION (La ligne qui manquait !)
 var classified = image.select(bands).classify(classifier);
+
 // 6. Affichage
 Map.centerObject(classNames, 11);
 
-// Image d'origine
-Map.addLayer(image, {bands: ["B4", "B3", "B2"], min: 0, max: 3000}, "Image Sentinel-2");
+// Image d'origine (Vraies couleurs)
+Map.addLayer(image, {bands: ["B4", "B3", "B2"], min: 0, max: 3000}, "1. Image Sentinel-2");
 
 // Résultat de la classification
 Map.addLayer(classified,
   {min: 0, max: 4, palette: ['red', 'blue', 'green', 'yellow', 'gray']},
-  'Classification Finale');
+  '2. Classification Finale');
