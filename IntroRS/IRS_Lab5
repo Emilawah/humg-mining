@@ -1312,8 +1312,8 @@ var classifier = ee.Classifier.smileRandomForest(50).train({
 });
 
 // 5. Exécution de la classification (On "clippe" sur la zone pour économiser la mémoire)
-var classified = image.select(bands).clip(classNames.geometry().buffer(5000)).classify(classifier);
-
+// On enlève le .clip(...) pour simplifier le calcul
+var classified = image.select(bands).classify(classifier);
 // 6. Affichage
 Map.centerObject(classNames, 11);
 
