@@ -1215,7 +1215,7 @@ var classNames = urban.merge(water).merge(forest).merge(agriculture).merge(mount
 var training = image.select(bands).sampleRegions({
   collection: classNames,
   properties: ['landcover'],
-  scale: 30
+  scale: 20
 });
 //print(training);
 
