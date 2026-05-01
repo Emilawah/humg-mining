@@ -1225,8 +1225,8 @@ var classifier = ee.Classifier.smileRandomForest(100).train({
   inputProperties: bands
 });
 
+var classified = image.select(bands).clip(classNames.geometry().buffer(5000)).classify(classifier);
 //Run the classification
-var classified = image.select(bands).classify(classifier);
 
 //Display classification
 Map.centerObject(classNames, 11);
