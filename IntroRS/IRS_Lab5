@@ -1316,8 +1316,7 @@ var classifier = ee.Classifier.smileRandomForest(50).train({
 var classified = image.select(bands).classify(classifier);
 
 // 6. Affichage
-Map.centerObject(classNames, 11);
-
+Map.centerObject(polytech, 11);
 // Image d'origine (Vraies couleurs)
 Map.addLayer(image, {bands: ["B4", "B3", "B2"], min: 0, max: 3000}, "1. Image Sentinel-2");
 
