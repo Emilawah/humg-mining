@@ -1,0 +1,108 @@
+/**** Start of imports. If edited, may not auto-convert in the playground. ****/
+var roi = /* color: #d63000 */ee.Geometry.Point([114.16714981153247, 22.309263356980697]),
+    water = 
+    /* color: #98ff00 */
+    /* displayProperties: [
+      {
+        "type": "rectangle"
+      }
+    ] */
+    ee.Feature(
+        ee.Geometry.Polygon(
+            [[[114.09621604200998, 22.159467029576906],
+              [114.09621604200998, 22.120033955292627],
+              [114.17312033888498, 22.120033955292627],
+              [114.17312033888498, 22.159467029576906]]], null, false),
+        {
+          "label": "Water",
+          "system:index": "0"
+        }),
+    city = 
+    /* color: #0b4a8b */
+    /* displayProperties: [
+      {
+        "type": "rectangle"
+      }
+    ] */
+    ee.Feature(
+        ee.Geometry.Polygon(
+            [[[114.12776847609254, 22.33550037455669],
+              [114.12776847609254, 22.331213184285012],
+              [114.13557906874391, 22.331213184285012],
+              [114.13557906874391, 22.33550037455669]]], null, false),
+        {
+          "label": "city",
+          "system:index": "0"
+        }),
+    forest = 
+    /* color: #ffc82d */
+    /* displayProperties: [
+      {
+        "type": "rectangle"
+      }
+    ] */
+    ee.Feature(
+        ee.Geometry.Polygon(
+            [[[114.25523427841577, 22.17158656105858],
+              [114.25523427841577, 22.165386658148165],
+              [114.26742223617944, 22.165386658148165],
+              [114.26742223617944, 22.17158656105858]]], null, false),
+        {
+          "label": "forest",
+          "system:index": "0"
+        });
+/***** End of imports. If edited, may not auto-convert in the playground. *****/
+// Fonction pour appliquer les facteurs d'échelle Landsat Collection 2
+function applyScaleFactors(image) {
+  var opticalBands = image.select('SR_B.').multiply(0.0000275).add(-0.2);
+  return image.addBands(opticalBands, null, true);
+}
+
+// Votre collection mise à jour
+var image = ee.ImageCollection('LANDSAT/LC08/C02/T1_L2')
+    .filterBounds(roi)
+    .filterDate('2016-05-01', '2016-06-30')
+    .map(applyScaleFactors) // On applique la correction ici
+    .sort('CLOUD_COVER')
+    .first();
+
+// Maintenant, les valeurs sont entre 0 et 1.
+// On ajuste le max à 0.3 pour une visualisation normale (le rendu sera bien meilleur)
+Map.addLayer(image, {bands: ['SR_B4', 'SR_B3', 'SR_B2'], min: 0, max: 0.3}, 'True colour image');
+
+
+
+// Create the scatter chart
+var Chart1 = ui.Chart.image.regions(
+    subset, samples, ee.Reducer.mean(), 10, 'label')
+        .setChartType('ScatterChart');
+print(Chart1);
+
+// 1. Définition des bandes (avec le préfixe correct SR_)
+var bands = ['SR_B1', 'SR_B2', 'SR_B3', 'SR_B4', 'SR_B5', 'SR_B6', 'SR_B7'];
+var subset = image.select(bands);
+
+// 2. On ajoute une propriété 'label' à chaque géométrie
+// (Assurez-vous d'avoir bien dessiné et nommé 'water', 'Forest' et 'City' dans vos Imports)
+var feature1 = ee.Feature(water, {label: 'water'});
+var feature2 = ee.Feature(forest, {label: 'forest'});
+var feature3 = ee.Feature(city, {label: 'city'});
+
+// 3. On les combine dans une seule collection
+var samples = ee.FeatureCollection([feature1, feature2, feature3]);
+
+// 4. Création du graphique
+var Chart1 = ui.Chart.image.regions({
+  image: subset,
+  regions: samples,
+  reducer: ee.Reducer.mean(),
+  scale: 30, // Landsat a une résolution de 30m
+  seriesProperty: 'label' // Utilise notre label pour différencier les couleurs
+}).setChartType('ScatterChart')
+  .setOptions({
+    title: 'Signature spectrale par type d\'occupation',
+    hAxis: {title: 'Bandes'},
+    vAxis: {title: 'Réflectance'}
+  });
+
+print(Chart1);
