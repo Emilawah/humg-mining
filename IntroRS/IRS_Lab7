@@ -20,7 +20,7 @@ var roi = /* color: #d63000 */ee.FeatureCollection(
                   [105.90067345541588, 20.23811350054013],
                   [105.90067345541588, 20.247615958781655]]], null, false),
             {
-              "landcover": "",
+              "landcover": 0,
               "system:index": "0"
             })]),
     tCity = 
@@ -123,7 +123,6 @@ print(training);
 
 
 //Train classifier - e.g. cart, randomForest, svm
-// Train classifier - Version moderne avec smileCart()
 var classifier = ee.Classifier.smileCart().train({
   features: training,
   classProperty: 'landcover',
@@ -140,3 +139,22 @@ Map.addLayer(classified,
 {min: 0, max: 3, palette: ['blue', 'red', 'green','yellow']},
 'classification');
 
+
+//Tests acc
+
+//Merge into one FeatureCollection
+var valNames = vWater.merge(vCity).merge(vForest).merge(vOther);
+
+var validation = classified.sampleRegions({
+  collection: valNames,
+  properties: ['landcover'],
+  scale: 30,
+});
+print(validation);
+
+//Compare the landcover of your validation data against the classification result
+var testAccuracy = validation.errorMatrix('landcover', 'classification');
+//Print the error matrix to the console
+print('Validation error matrix: ', testAccuracy);
+//Print the overall accuracy to the console
+print('Validation overall accuracy: ', testAccuracy.accuracy());
