@@ -1,5 +1,5 @@
 /**** Start of imports. If edited, may not auto-convert in the playground. ****/
-var roi = /* color: #d63000 */ee.Geometry.Point([103.80883945808714, 22.340705102643547]);
+var roi = /* color: #d63000 */ee.Geometry.Point([105.6913993271637, 20.298134746846205]);
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 var image = ee.Image(ee.ImageCollection('LANDSAT/LC08/C02/T1_L2')
     .filterBounds(roi)
