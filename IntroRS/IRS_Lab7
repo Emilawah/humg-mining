@@ -140,7 +140,8 @@ Map.addLayer(classified,
 'classification');
 
 
-//Tests acc
+
+//Tests acc (MATRIX)
 
 //Merge into one FeatureCollection
 var valNames = vWater.merge(vCity).merge(vForest).merge(vOther);
