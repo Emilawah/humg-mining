@@ -1,16 +1,17 @@
 /**** Start of imports. If edited, may not auto-convert in the playground. ****/
 var roi = /* color: #d63000 */ee.Geometry.Point([105.96817525954968, 20.260024273777955]);
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
-// 1. Ton point vers Ninh Binh
+// 1. Ton point vers Ninh Binh (vérifie bien que la variable s'appelle 'roi' dans tes Geometry Imports)
 var roi = ee.Geometry.Point([105.69, 20.30]);
 
-// 2. Le bon chargement d'image selon ton énoncé (Collection 1 - C01/T1_SR)
-var image = ee.Image(ee.ImageCollection('LANDSAT/LC08/C01/T1_SR')
+// 2. La nouvelle collection officielle (Collection 2 - Level 2)
+var image = ee.Image(ee.ImageCollection('LANDSAT/LC08/C02/T1_L2')
   .filterBounds(roi)
   .filterDate('2016-05-01', '2016-06-30')
   .sort('CLOUD_COVER')
   .first());
 
-// 3. L'affichage simple (Attention : pas de 'SR_' devant les bandes ici !)
+// 3. L'affichage adapté à la Collection 2
+// Les bandes s'appellent désormais 'SR_B...' et les valeurs max tournent autour de 40000
 Map.centerObject(roi, 10);
-Map.addLayer(image, {bands: ['B4', 'B3', 'B2'], min: 0, max: 3000}, 'True colour image');
+Map.addLayer(image, {bands: ['SR_B4', 'SR_B3', 'SR_B2'], min: 0, max: 40000}, 'True colour image');
