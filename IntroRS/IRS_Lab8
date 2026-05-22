@@ -22,3 +22,8 @@ print(collectionVH);
 
 //Let's centre the map view over our ROI
 Map.centerObject(roi, 13);
+
+var VV = collectionVV.median();
+
+// Adding the VV layer to the map
+Map.addLayer(VV, {min: -14, max: -7}, 'VV');
