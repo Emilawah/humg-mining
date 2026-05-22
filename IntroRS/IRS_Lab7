@@ -1,31 +1,16 @@
 /**** Start of imports. If edited, may not auto-convert in the playground. ****/
 var roi = /* color: #d63000 */ee.Geometry.Point([105.96817525954968, 20.260024273777955]);
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
-// 1. Définition du point sur Ninh Bình
+// 1. Ton point vers Ninh Binh
 var roi = ee.Geometry.Point([105.69, 20.30]);
 
+// 2. Le bon chargement d'image selon ton énoncé (Collection 1 - C01/T1_SR)
+var image = ee.Image(ee.ImageCollection('LANDSAT/LC08/C01/T1_SR')
+  .filterBounds(roi)
+  .filterDate('2016-05-01', '2016-06-30')
+  .sort('CLOUD_COVER')
+  .first());
 
-
-// 3. Chargement et filtrage de la collection (période élargie à tout l'été 2016 pour éviter les nuages)
-var dataset = ee.ImageCollection('LANDSAT/LC08/C02/T1_L2')
-    .filterBounds(roi)
-    .filterDate('2016-05-01', '2016-08-31')
-    
-    .sort('CLOUD_COVER');
-
-var image = dataset.first();
-
-// 4. Vérification dans la console
-print('Image sélectionnée :', image);
-
-// 5. Paramètres de visualisation adaptés aux valeurs misent à l'échelle (entre 0 et 0.3)
-var visParams = {
-  bands: ['SR_B4', 'SR_B3', 'SR_B2'],
-  min: 0.0,
-  max: 0.3, // Une valeur max à 0.3 ou 0.4 donne un excellent contraste
-  gamma: 1.4
-};
-
-// 6. Affichage
+// 3. L'affichage simple (Attention : pas de 'SR_' devant les bandes ici !)
 Map.centerObject(roi, 10);
-Map.addLayer(image, visParams, 'True Color (Ninh Binh 2016)');
+Map.addLayer(image, {bands: ['B4', 'B3', 'B2'], min: 0, max: 3000}, 'True colour image');
