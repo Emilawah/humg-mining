@@ -10,7 +10,7 @@ var roi = ee.Geometry.Point([105.69, 20.30]);
 var dataset = ee.ImageCollection('LANDSAT/LC08/C02/T1_L2')
     .filterBounds(roi)
     .filterDate('2016-05-01', '2016-08-31')
-    .map(applyScaleFactors) // Application de l'échelle
+    
     .sort('CLOUD_COVER');
 
 var image = dataset.first();
