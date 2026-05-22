@@ -41,6 +41,15 @@ var VV3 = ee.Image(collectionVV.filterDate('2018-09-01', '2018-12-31').median())
 Map.addLayer(VV1.addBands(VV2).addBands(VV3), {min: -12, max: -7}, 'Season composite');
 
 
+// Create a 3 band stack by selecting from different periods (months)
+var VH1 = ee.Image(collectionVH.filterDate('2018-01-01', '2018-04-30').median());
+var VH2 = ee.Image(collectionVH.filterDate('2018-05-01', '2018-08-31').median());
+var VH3 = ee.Image(collectionVH.filterDate('2018-09-01', '2018-12-31').median());
+
+//Add to map
+Map.addLayer(VH1.addBands(VH2).addBands(VH3), {min: -12, max: -7}, 'Season composite VH');
+
+
 // MIXING VV / VH
 
 
