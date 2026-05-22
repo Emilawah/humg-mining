@@ -3,7 +3,7 @@ var roi = /* color: #d63000 */ee.Geometry.Point([105.6913993271637, 20.298134746
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 var image = ee.Image(ee.ImageCollection('LANDSAT/LC08/C02/T1_L2')
     .filterBounds(roi)
-    .filterDate('2016-05-01', '2016-06-30')
+    .filterDate('2016-05-01', '2020-06-30')
     .sort('CLOUD_COVER')
     .first());
 
