@@ -1,5 +1,95 @@
 /**** Start of imports. If edited, may not auto-convert in the playground. ****/
-var roi = /* color: #d63000 */ee.Geometry.Point([105.96817525954968, 20.260024273777955]);
+var roi = /* color: #d63000 */ee.FeatureCollection(
+        [ee.Feature(
+            ee.Geometry.Point([105.96817525954968, 20.260024273777955]),
+            {
+              "system:index": "0"
+            })]),
+    tForest = 
+    /* color: #98ff00 */
+    /* displayProperties: [
+      {
+        "type": "rectangle"
+      }
+    ] */
+    ee.FeatureCollection(
+        [ee.Feature(
+            ee.Geometry.Polygon(
+                [[[105.88419396322838, 20.247615958781655],
+                  [105.88419396322838, 20.23811350054013],
+                  [105.90067345541588, 20.23811350054013],
+                  [105.90067345541588, 20.247615958781655]]], null, false),
+            {
+              "landcover": "",
+              "system:index": "0"
+            })]),
+    tCity = 
+    /* color: #0b4a8b */
+    /* displayProperties: [
+      {
+        "type": "rectangle"
+      }
+    ] */
+    ee.FeatureCollection(
+        [ee.Feature(
+            ee.Geometry.Polygon(
+                [[[105.96796471518151, 20.25727887947608],
+                  [105.96796471518151, 20.250675948722716],
+                  [105.97397286337487, 20.250675948722716],
+                  [105.97397286337487, 20.25727887947608]]], null, false),
+            {
+              "landcover": 1,
+              "system:index": "0"
+            })]),
+    tWater = 
+    /* color: #4db9ff */
+    /* displayProperties: [
+      {
+        "type": "rectangle"
+      },
+      {
+        "type": "rectangle"
+      }
+    ] */
+    ee.FeatureCollection(
+        [ee.Feature(
+            ee.Geometry.Polygon(
+                [[[105.94474889340366, 20.26370131283744],
+                  [105.94474889340366, 20.259312992443427],
+                  [105.9456930309769, 20.259312992443427],
+                  [105.9456930309769, 20.26370131283744]]], null, false),
+            {
+              "landcover": 2,
+              "system:index": "0"
+            }),
+        ee.Feature(
+            ee.Geometry.Polygon(
+                [[[105.86851529026362, 20.2854937114295],
+                  [105.86851529026362, 20.28291745995532],
+                  [105.87486676121088, 20.28291745995532],
+                  [105.87486676121088, 20.2854937114295]]], null, false),
+            {
+              "landcover": 2,
+              "system:index": "1"
+            })]),
+    tOther = 
+    /* color: #00ffff */
+    /* displayProperties: [
+      {
+        "type": "rectangle"
+      }
+    ] */
+    ee.FeatureCollection(
+        [ee.Feature(
+            ee.Geometry.Polygon(
+                [[[105.94742953723689, 20.232826544969743],
+                  [105.94742953723689, 20.225900422921203],
+                  [105.95386683887263, 20.225900422921203],
+                  [105.95386683887263, 20.232826544969743]]], null, false),
+            {
+              "landcover": 3,
+              "system:index": "0"
+            })]);
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 // 1. Ton point vers Ninh Binh (vérifie bien que la variable s'appelle 'roi' dans tes Geometry Imports)
 var roi = ee.Geometry.Point([105.69, 20.30]);
@@ -15,3 +105,17 @@ var image = ee.Image(ee.ImageCollection('LANDSAT/LC08/C02/T1_L2')
 // Les bandes s'appellent désormais 'SR_B...' et les valeurs max tournent autour de 40000
 Map.centerObject(roi, 10);
 Map.addLayer(image, {bands: ['SR_B4', 'SR_B3', 'SR_B2'], min: 0, max: 20000}, 'True colour image');
+
+//Merge into one FeatureCollection and print details to consloe
+var classNames = tWater.merge(tCity).merge(tForest).merge(tOther);
+print(classNames);
+
+
+//Extract training data from select bands of the image, print to console
+var bands = ['SR_B2', 'SR_B3', 'SR_B4', 'SR_B5', 'SR_B6', 'SR_B7'];
+var training = image.select(bands).sampleRegions({
+  collection: classNames,
+  properties: ['landcover'],
+  scale: 30
+});
+print(training);
