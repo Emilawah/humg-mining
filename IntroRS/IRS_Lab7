@@ -129,3 +129,6 @@ var classifier = ee.Classifier.cart().train({
   inputProperties: bands
 });
 
+//Run the classification
+var classified = image.select(bands).classify(classifier);
+
