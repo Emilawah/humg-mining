@@ -14,4 +14,4 @@ var image = ee.Image(ee.ImageCollection('LANDSAT/LC08/C02/T1_L2')
 // 3. L'affichage adapté à la Collection 2
 // Les bandes s'appellent désormais 'SR_B...' et les valeurs max tournent autour de 40000
 Map.centerObject(roi, 10);
-Map.addLayer(image, {bands: ['SR_B4', 'SR_B3', 'SR_B2'], min: 0, max: 40000}, 'True colour image');
+Map.addLayer(image, {bands: ['SR_B4', 'SR_B3', 'SR_B2'], min: 0, max: 10000}, 'True colour image');
