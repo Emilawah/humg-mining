@@ -1,5 +1,10 @@
+/**** Start of imports. If edited, may not auto-convert in the playground. ****/
+var roi = /* color: #d63000 */ee.Geometry.Point([103.80883945808714, 22.340705102643547]);
+/***** End of imports. If edited, may not auto-convert in the playground. *****/
 var image = ee.Image(ee.ImageCollection('LANDSAT/LC08/C01/T1_SR')
     .filterBounds(roi)
     .filterDate('2016-05-01', '2016-06-30')
     .sort('CLOUD_COVER')
     .first());
+
+Map.addLayer(image, {bands: ['B4', 'B3', 'B2'],min:0, max: 3000}, 'True colour image');
