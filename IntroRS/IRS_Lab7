@@ -15,10 +15,10 @@ var roi = /* color: #d63000 */ee.FeatureCollection(
     ee.FeatureCollection(
         [ee.Feature(
             ee.Geometry.Polygon(
-                [[[105.88419396322838, 20.247615958781655],
-                  [105.88419396322838, 20.23811350054013],
-                  [105.90067345541588, 20.23811350054013],
-                  [105.90067345541588, 20.247615958781655]]], null, false),
+                [[[105.88847602853195, 20.251256853579637],
+                  [105.88847602853195, 20.247713715073388],
+                  [105.89585746774094, 20.247713715073388],
+                  [105.89585746774094, 20.251256853579637]]], null, false),
             {
               "landcover": 0,
               "system:index": "0"
@@ -98,33 +98,10 @@ var roi = /* color: #d63000 */ee.FeatureCollection(
       },
       {
         "type": "rectangle"
-      },
-      {
-        "type": "rectangle"
       }
     ] */
     ee.FeatureCollection(
         [ee.Feature(
-            ee.Geometry.Polygon(
-                [[[105.54750640691593, 20.361368932498465],
-                  [105.54750640691593, 20.325315190560165],
-                  [105.64089019597843, 20.325315190560165],
-                  [105.64089019597843, 20.361368932498465]]], null, false),
-            {
-              "landcover": 0,
-              "system:index": "0"
-            }),
-        ee.Feature(
-            ee.Geometry.Polygon(
-                [[[105.92371110688597, 20.10188752123177],
-                  [105.92371110688597, 20.095439217692647],
-                  [105.94087724458129, 20.095439217692647],
-                  [105.94087724458129, 20.10188752123177]]], null, false),
-            {
-              "landcover": 0,
-              "system:index": "1"
-            }),
-        ee.Feature(
             ee.Geometry.Polygon(
                 [[[105.7932484604016, 20.010941945533432],
                   [105.7932484604016, 20.006425544722635],
@@ -132,7 +109,17 @@ var roi = /* color: #d63000 */ee.FeatureCollection(
                   [105.80766801606566, 20.010941945533432]]], null, false),
             {
               "landcover": 0,
-              "system:index": "2"
+              "system:index": "0"
+            }),
+        ee.Feature(
+            ee.Geometry.Polygon(
+                [[[105.9115438685547, 20.118836903131808],
+                  [105.9115438685547, 20.114807181005833],
+                  [105.91944029189455, 20.114807181005833],
+                  [105.91944029189455, 20.118836903131808]]], null, false),
+            {
+              "landcover": 0,
+              "system:index": "1"
             })]),
     vCity = 
     /* color: #ff0000 */
@@ -142,23 +129,10 @@ var roi = /* color: #d63000 */ee.FeatureCollection(
       },
       {
         "type": "rectangle"
-      },
-      {
-        "type": "rectangle"
       }
     ] */
     ee.FeatureCollection(
         [ee.Feature(
-            ee.Geometry.Polygon(
-                [[[105.96043166067868, 20.27906152052701],
-                  [105.96043166067868, 20.272620544395394],
-                  [105.96970137503415, 20.272620544395394],
-                  [105.96970137503415, 20.27906152052701]]], null, false),
-            {
-              "landcover": 1,
-              "system:index": "0"
-            }),
-        ee.Feature(
             ee.Geometry.Polygon(
                 [[[105.96214827444821, 20.24943081626096],
                   [105.96214827444821, 20.24524341284009],
@@ -166,7 +140,7 @@ var roi = /* color: #d63000 */ee.FeatureCollection(
                   [105.97073134329587, 20.24943081626096]]], null, false),
             {
               "landcover": 1,
-              "system:index": "1"
+              "system:index": "0"
             }),
         ee.Feature(
             ee.Geometry.Polygon(
@@ -176,7 +150,7 @@ var roi = /* color: #d63000 */ee.FeatureCollection(
                   [105.9131389513281, 20.154784095715044]]], null, false),
             {
               "landcover": 1,
-              "system:index": "2"
+              "system:index": "1"
             })]),
     vWater = 
     /* color: #00ff00 */
@@ -227,9 +201,9 @@ var roi = /* color: #d63000 */ee.FeatureCollection(
             }),
         ee.Feature(
             ee.Geometry.Polygon(
-                [[[105.96298801453683, 19.89969563660541],
-                  [105.96298801453683, 19.864826922144005],
-                  [105.98633396180246, 19.864826922144005],
+                [[[105.97946750672433, 19.89969563660541],
+                  [105.97946750672433, 19.886782192766226],
+                  [105.98633396180246, 19.886782192766226],
                   [105.98633396180246, 19.89969563660541]]], null, false),
             {
               "landcover": 2,
@@ -238,9 +212,6 @@ var roi = /* color: #d63000 */ee.FeatureCollection(
     vOther = 
     /* color: #0000ff */
     /* displayProperties: [
-      {
-        "type": "rectangle"
-      },
       {
         "type": "rectangle"
       },
@@ -268,16 +239,6 @@ var roi = /* color: #d63000 */ee.FeatureCollection(
             {
               "landcover": 3,
               "system:index": "1"
-            }),
-        ee.Feature(
-            ee.Geometry.Polygon(
-                [[[105.87611824176211, 20.052152603431153],
-                  [105.87611824176211, 20.04747612656929],
-                  [105.88178306720157, 20.04747612656929],
-                  [105.88178306720157, 20.052152603431153]]], null, false),
-            {
-              "landcover": 3,
-              "system:index": "2"
             })]);
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 // 1. Ton point vers Ninh Binh (vérifie bien que la variable s'appelle 'roi' dans tes Geometry Imports)
