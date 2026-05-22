@@ -119,3 +119,13 @@ var training = image.select(bands).sampleRegions({
   scale: 30
 });
 print(training);
+
+
+
+//Train classifier - e.g. cart, randomForest, svm
+var classifier = ee.Classifier.cart().train({
+  features: training,
+  classProperty: 'landcover',
+  inputProperties: bands
+});
+
