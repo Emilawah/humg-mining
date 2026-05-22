@@ -7,4 +7,4 @@ var image = ee.Image(ee.ImageCollection('LANDSAT/LC08/C02/T1_L2')
     .sort('CLOUD_COVER')
     .first());
 
-Map.addLayer(image, {bands: ['B4', 'B3', 'B2'],min:0, max: 3000}, 'True colour image');
+Map.addLayer(image, {bands: ['SR_B4', 'SR_B3', 'SR_B2'],min:0, max: 3000}, 'True colour image');
