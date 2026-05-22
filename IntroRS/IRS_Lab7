@@ -1,17 +1,10 @@
 /**** Start of imports. If edited, may not auto-convert in the playground. ****/
-var roi = /* color: #d63000 */ee.Geometry.Point([105.6913993271637, 20.298134746846205]);
+var roi = /* color: #d63000 */ee.Geometry.Point([105.96817525954968, 20.260024273777955]);
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 // 1. Définition du point sur Ninh Bình
 var roi = ee.Geometry.Point([105.69, 20.30]);
 
-// 2. Fonction pour appliquer le facteur d'échelle obligatoire pour Landsat 8 Collection 2 Level 2
-// Sans cela, les valeurs brutes sont autour de 7000-10000 et l'affichage sature en blanc
-function applyScaleFactors(image) {
-  var opticalBands = image.select('SR_B.').multiply(0.0000275).add(-0.2);
-  var thermalBands = image.select('ST_B.*').multiply(0.00341802).add(149.0);
-  return image.addBands(opticalBands, null, true)
-              .addBands(thermalBands, null, true);
-}
+
 
 // 3. Chargement et filtrage de la collection (période élargie à tout l'été 2016 pour éviter les nuages)
 var dataset = ee.ImageCollection('LANDSAT/LC08/C02/T1_L2')
