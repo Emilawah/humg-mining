@@ -1,10 +1,38 @@
 /**** Start of imports. If edited, may not auto-convert in the playground. ****/
 var roi = /* color: #d63000 */ee.Geometry.Point([105.6913993271637, 20.298134746846205]);
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
-var image = ee.Image(ee.ImageCollection('LANDSAT/LC08/C02/T1_L2')
-    .filterBounds(roi)
-    .filterDate('2016-01-01', '2016-12-31')    .sort('CLOUD_COVER')
-    .first());
+// 1. Définition du point sur Ninh Bình
+var roi = ee.Geometry.Point([105.69, 20.30]);
 
-print(image);
-Map.addLayer(image, {bands: ['SR_B4', 'SR_B3', 'SR_B2'],min:0, max: 3000}, 'True colour image');
+// 2. Fonction pour appliquer le facteur d'échelle obligatoire pour Landsat 8 Collection 2 Level 2
+// Sans cela, les valeurs brutes sont autour de 7000-10000 et l'affichage sature en blanc
+function applyScaleFactors(image) {
+  var opticalBands = image.select('SR_B.').multiply(0.0000275).add(-0.2);
+  var thermalBands = image.select('ST_B.*').multiply(0.00341802).add(149.0);
+  return image.addBands(opticalBands, null, true)
+              .addBands(thermalBands, null, true);
+}
+
+// 3. Chargement et filtrage de la collection (période élargie à tout l'été 2016 pour éviter les nuages)
+var dataset = ee.ImageCollection('LANDSAT/LC08/C02/T1_L2')
+    .filterBounds(roi)
+    .filterDate('2016-05-01', '2016-08-31')
+    .map(applyScaleFactors) // Application de l'échelle
+    .sort('CLOUD_COVER');
+
+var image = dataset.first();
+
+// 4. Vérification dans la console
+print('Image sélectionnée :', image);
+
+// 5. Paramètres de visualisation adaptés aux valeurs misent à l'échelle (entre 0 et 0.3)
+var visParams = {
+  bands: ['SR_B4', 'SR_B3', 'SR_B2'],
+  min: 0.0,
+  max: 0.3, // Une valeur max à 0.3 ou 0.4 donne un excellent contraste
+  gamma: 1.4
+};
+
+// 6. Affichage
+Map.centerObject(roi, 10);
+Map.addLayer(image, visParams, 'True Color (Ninh Binh 2016)');
