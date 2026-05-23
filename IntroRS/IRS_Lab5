@@ -1893,22 +1893,22 @@ var bands = ['B2', 'B3', 'B4', 'B8', 'B11', 'B12'];
 // FUSION de toutes les classes (Vérifie bien que 'mountain' est dans tes imports)
 var classNames = urban.merge(water).merge(forest).merge(agriculture).merge(mountain);
 
-// 3. Échantillonnage (On utilise scale: 30 pour la stabilité du calcul)
+// 3. Stemming (On utilise scale: 30 pour la stabilité du calcul)
 var training = image.select(bands).sampleRegions({
   collection: classNames,
   properties: ['landcover'],
   scale: 30,
-  tileScale: 16 // Aide à éviter l'erreur "Too Large"
+  tileScale: 16 
 });
 
-// 4. Entraînement du classificateur (Random Forest)
+// 4. Classifier training (Random Forest)
 var classifier = ee.Classifier.smileRandomForest(50).train({
   features: training,
   classProperty: 'landcover',
   inputProperties: bands
 });
 
-// 5. CRÉATION DE LA CLASSIFICATION (La ligne qui manquait !)
+// 5. CRÉATION DE LA CLASSIFICATION 
 var classified = image.select(bands).classify(classifier);
 
 // 6. Affichage
@@ -1916,7 +1916,7 @@ Map.centerObject(polytech, 11);
 // Image d'origine (Vraies couleurs)
 Map.addLayer(image, {bands: ["B4", "B3", "B2"], min: 0, max: 3000}, "1. Image Sentinel-2");
 
-// Résultat de la classification
+// classification result
 Map.addLayer(classified,
   {min: 0, max: 4, palette: ['red', 'blue', 'green', 'yellow', 'gray']},
   '2. Classification Finale');
