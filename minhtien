@@ -11,32 +11,20 @@ var dateAfterStart  = '2019-09-01';
 var dateAfterEnd    = '2021-12-31';
 
 // ==========================================
-// 2. OPTIC (Sentinel-2)
+// 2. OPTIC (Sentinel-2) - Version Simplifiée
 // ==========================================
-// Fonction pour masquer les nuages sur Sentinel-2
-function maskS2clouds(image) {
-  var qa = image.select('QA60');
-  var cloudBitMask = 1 << 10;
-  var cirrusBitMask = 1 << 11;
-  var mask = qa.bitwiseAnd(cloudBitMask).eq(0)
-    .and(qa.bitwiseAnd(cirrusBitMask).eq(0));
-  return image.updateMask(mask).divide(10000);
-}
-
-// Chargement de la collection optique
+// Chargement de la collection optique brute filtrée par zone et nuages
 var optCollection = ee.ImageCollection("COPERNICUS/S2_HARMONIZED")
   .filterBounds(roi)
-  .filter(ee.Filter.lt('CLOUDY_PIXEL_PERCENTAGE', 20))
-  .map(maskS2clouds);
+  .filter(ee.Filter.lt('CLOUDY_PIXEL_PERCENTAGE', 20));
 
-// Création d'une image "médiane" pour chaque période (élimine les derniers nuages)
+// Création de l'image médiane (le .median() élimine naturellement les nuages restants)
 var optBefore = optCollection.filterDate(dateBeforeStart, dateBeforeEnd).median().clip(roi);
 var optAfter  = optCollection.filterDate(dateAfterStart, dateAfterEnd).median().clip(roi);
 
 // ==========================================
-// 3. RADAR (Sentinel-1 VV)
+// 3. RADAR (Sentinel-1 VV) - Identique à ton exemple
 // ==========================================
-// Chargement de la collection radar
 var radCollection = ee.ImageCollection('COPERNICUS/S1_GRD')
   .filterBounds(roi)
   .filter(ee.Filter.listContains('transmitterReceiverPolarisation', 'VV'))
@@ -48,7 +36,6 @@ var radCollection = ee.ImageCollection('COPERNICUS/S1_GRD')
     return image.updateMask(maskedImage);
   });
 
-// Création d'une image "moyenne" pour lisser le bruit du radar (speckle)
 var radBefore = radCollection.filterDate(dateBeforeStart, dateBeforeEnd).mean().clip(roi);
 var radAfter  = radCollection.filterDate(dateAfterStart, dateAfterEnd).mean().clip(roi);
 
@@ -57,11 +44,11 @@ var radAfter  = radCollection.filterDate(dateAfterStart, dateAfterEnd).mean().cl
 // ==========================================
 Map.centerObject(roi, 14);
 
-// Paramètres visuels
-var optVis = {bands: ['B4', 'B3', 'B2'], min: 0.0, max: 0.25}; // Vraies couleurs
-var radVis = {min: -20, max: 0}; // Nuances de gris pour le radar
+// Paramètres visuels adaptés aux valeurs brutes (plus simple et sans bug)
+var optVis = {bands: ['B4', 'B3', 'B2'], min: 0, max: 3000}; // Échelle classique pour S2 TOA
+var radVis = {min: -20, max: 0}; // Échelle pour ton Radar
 
-// Ajout des couches (Les couches 'Avant' sont désactivées par défaut pour pouvoir jouer avec l'opacité)
+// Ajout des couches (Les couches 'Before' sont masquées par défaut)
 Map.addLayer(optBefore, optVis, '1. OPTIC - Before (2016-2019)', false);
 Map.addLayer(optAfter, optVis, '2. OPTIC - After (2019-2021)', true);
 
