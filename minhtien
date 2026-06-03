@@ -1,5 +1,5 @@
 /**** Start of imports. If edited, may not auto-convert in the playground. ****/
-var aoi = ee.FeatureCollection("projects/humg-mining/assets/Namao_minhtien");
+var roi = ee.FeatureCollection("projects/humg-mining/assets/Namao_minhtien");
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 var imgVV = ee.ImageCollection('COPERNICUS/S1_GRD')
         .filter(ee.Filter.listContains('transmitterReceiverPolarisation', 'VV'))
@@ -28,6 +28,6 @@ var ascChange = ee.Image.cat(
         asc.filter(lateSpring).mean(),
         asc.filter(summer).mean());
 
-Map.centerObject(aoi,12);
-Map.addLayer(ascChange.clip(aoi), {min: -17, max: 5}, 'Multi-T Mean ASC', true);
-Map.addLayer(descChange.clip(aoi), {min: -17, max: 5}, 'Multi-T Mean DESC', true);
+Map.centerObject(roi,12);
+Map.addLayer(ascChange.clip(roi), {min: -17, max: 5}, 'Multi-T Mean ASC', true);
+Map.addLayer(descChange.clip(roi), {min: -17, max: 5}, 'Multi-T Mean DESC', true);
