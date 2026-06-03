@@ -1,0 +1,49 @@
+//Navigate to area of interest
+Map.setCenter(132.5685, -12.6312, 8);
+
+// Select a specific Sentinel-2 image from the archive
+var sent2 = ee.Image("COPERNICUS/S2/20180422T012719_20180422T012714_T52LHM");
+// Print image details to the Console
+print(sent2);
+
+// Add RGB composite to map, without parameters defined
+Map.addLayer(sent2,{bands:['B4','B3','B2']}, "Black");
+
+// Add RGB composite to map, with parameters defined
+Map.addLayer(sent2,{bands:['B4','B3','B2'], min:0, max:3000}, "True-colour");
+
+// Add RGB composite to map, using NIR for false-colour
+Map.addLayer(sent2,{bands:['B8','B4','B3'], min:0, max:3000}, "False-colour");
+
+// Add Band 1 to map
+Map.addLayer(sent2,{bands:['B1'], min:0, max:3000}, "B1");
+
+// Add a few more bands to map
+Map.addLayer(sent2,{bands:['B4'], min:0, max:3000}, "B4");
+Map.addLayer(sent2,{bands:['B8'], min:0, max:3000}, "B8");
+Map.addLayer(sent2,{bands:['B12'], min:0, max:3000}, "B12");
+
+
+// Select a specific Sentinel-2 image from the archive
+var sent2dry = ee.Image("COPERNICUS/S2/20180810T012709_20180810T012711_T52LHM");
+
+// Add RGB composite to map, with parameters defined
+Map.addLayer(sent2dry,{bands:['B4','B3','B2'], min:0, max:3000}, "True-colour-dry");
+
+// Add RGB composite to map, using NIR for false-colour
+Map.addLayer(sent2dry,{bands:['B8','B4','B3'], min:0, max:3000}, "False-colour-dry");
+
+// Vegetation analysis in April
+Map.addLayer(sent2,{bands:['B11','B8','B4'], min:0, max:3000}, "Vegetation august");
+
+// Vegetation analysis in August
+Map.addLayer(sent2dry,{bands:['B11','B8','B4'], min:0, max:3000}, "Vegatation april");
+
+// Select a specific Sentinel-2 image from the archive
+var sent2cold = ee.Image("COPERNICUS/S2/20180130T000241_20180130T000235_T56HLH");
+
+// Vegetation analysis in April
+Map.addLayer(sent2cold,{bands:['B12','B8','B4'], min:0, max:3000}, "shortwave Infrared");
+
+// Vegetation analysis in August
+Map.addLayer(sent2cold,{bands:['B12','B8','B4'], min:0, max:3000}, "shortwave Infrared");
