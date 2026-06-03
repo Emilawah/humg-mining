@@ -747,7 +747,7 @@ var roi = /* color: #d63000 */ee.Geometry.Point([105.90647172010802, 20.53874275
 
 // ==========================================
 // ÉTAPE 2 : PRÉPARATION DE L'IMAGE ET INDICES
-// ========================================== 
+// ==========================================
 // Chargement de l'image Landsat 8 (Collection 2)
 var image = ee.Image(ee.ImageCollection('LANDSAT/LC08/C02/T1_L2')
   .filterBounds(roi)
