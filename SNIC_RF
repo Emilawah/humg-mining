@@ -60,6 +60,30 @@ var roi = /* color: #d63000 */ee.Geometry.Point([105.90647172010802, 20.53874275
       },
       {
         "type": "rectangle"
+      },
+      {
+        "type": "rectangle"
+      },
+      {
+        "type": "rectangle"
+      },
+      {
+        "type": "rectangle"
+      },
+      {
+        "type": "rectangle"
+      },
+      {
+        "type": "rectangle"
+      },
+      {
+        "type": "rectangle"
+      },
+      {
+        "type": "rectangle"
+      },
+      {
+        "type": "rectangle"
       }
     ] */
     ee.FeatureCollection(
@@ -92,6 +116,86 @@ var roi = /* color: #d63000 */ee.Geometry.Point([105.90647172010802, 20.53874275
             {
               "landcover": 2,
               "system:index": "2"
+            }),
+        ee.Feature(
+            ee.Geometry.Polygon(
+                [[[106.12956565770402, 20.580706331562453],
+                  [106.12956565770402, 20.577251122090974],
+                  [106.13231223973527, 20.577251122090974],
+                  [106.13231223973527, 20.580706331562453]]], null, false),
+            {
+              "landcover": 2,
+              "system:index": "3"
+            }),
+        ee.Feature(
+            ee.Geometry.Polygon(
+                [[[105.71390523791253, 20.582248611077567],
+                  [105.71390523791253, 20.581193987606696],
+                  [105.71491374850213, 20.581193987606696],
+                  [105.71491374850213, 20.582248611077567]]], null, false),
+            {
+              "landcover": 2,
+              "system:index": "4"
+            }),
+        ee.Feature(
+            ee.Geometry.Polygon(
+                [[[105.71813225054585, 20.577738773633417],
+                  [105.71813225054585, 20.5768548730969],
+                  [105.71881889605366, 20.5768548730969],
+                  [105.71881889605366, 20.577738773633417]]], null, false),
+            {
+              "landcover": 2,
+              "system:index": "5"
+            }),
+        ee.Feature(
+            ee.Geometry.Polygon(
+                [[[105.94504053269574, 19.785449765104474],
+                  [105.94504053269574, 19.779311596145806],
+                  [105.9536236015434, 19.779311596145806],
+                  [105.9536236015434, 19.785449765104474]]], null, false),
+            {
+              "landcover": 2,
+              "system:index": "6"
+            }),
+        ee.Feature(
+            ee.Geometry.Polygon(
+                [[[105.95053369675824, 19.83648431761681],
+                  [105.95053369675824, 19.831317007057528],
+                  [105.95808679734418, 19.831317007057528],
+                  [105.95808679734418, 19.83648431761681]]], null, false),
+            {
+              "landcover": 2,
+              "system:index": "7"
+            }),
+        ee.Feature(
+            ee.Geometry.Polygon(
+                [[[105.88075004831904, 19.77287204666384],
+                  [105.88075004831904, 19.77166048904555],
+                  [105.88486992136592, 19.77166048904555],
+                  [105.88486992136592, 19.77287204666384]]], null, false),
+            {
+              "landcover": 2,
+              "system:index": "8"
+            }),
+        ee.Feature(
+            ee.Geometry.Polygon(
+                [[[105.83826385752315, 19.78466405966923],
+                  [105.83826385752315, 19.783452591712138],
+                  [105.84066711680049, 19.783452591712138],
+                  [105.84066711680049, 19.78466405966923]]], null, false),
+            {
+              "landcover": 2,
+              "system:index": "9"
+            }),
+        ee.Feature(
+            ee.Geometry.Polygon(
+                [[[105.68553343691795, 19.879248568695505],
+                  [105.68553343691795, 19.878522121652164],
+                  [105.68656340517967, 19.878522121652164],
+                  [105.68656340517967, 19.879248568695505]]], null, false),
+            {
+              "landcover": 2,
+              "system:index": "10"
             })]),
     tOther = 
     /* color: #00ffff */
@@ -194,6 +298,33 @@ var roi = /* color: #d63000 */ee.Geometry.Point([105.90647172010802, 20.53874275
       },
       {
         "type": "rectangle"
+      },
+      {
+        "type": "rectangle"
+      },
+      {
+        "type": "rectangle"
+      },
+      {
+        "type": "rectangle"
+      },
+      {
+        "type": "rectangle"
+      },
+      {
+        "type": "rectangle"
+      },
+      {
+        "type": "rectangle"
+      },
+      {
+        "type": "rectangle"
+      },
+      {
+        "type": "rectangle"
+      },
+      {
+        "type": "rectangle"
       }
     ] */
     ee.FeatureCollection(
@@ -216,6 +347,96 @@ var roi = /* color: #d63000 */ee.Geometry.Point([105.90647172010802, 20.53874275
             {
               "landcover": 2,
               "system:index": "1"
+            }),
+        ee.Feature(
+            ee.Geometry.Polygon(
+                [[[105.99463395832622, 20.57464541741091],
+                  [105.99463395832622, 20.574233592405857],
+                  [105.99519185780132, 20.574233592405857],
+                  [105.99519185780132, 20.57464541741091]]], null, false),
+            {
+              "landcover": 2,
+              "system:index": "2"
+            }),
+        ee.Feature(
+            ee.Geometry.Polygon(
+                [[[106.00263977855424, 20.576828068214162],
+                  [106.00263977855424, 20.57622540571653],
+                  [106.00307966083268, 20.57622540571653],
+                  [106.00307966083268, 20.576828068214162]]], null, false),
+            {
+              "landcover": 2,
+              "system:index": "3"
+            }),
+        ee.Feature(
+            ee.Geometry.Polygon(
+                [[[106.02418338271623, 20.578805978823144],
+                  [106.02418338271623, 20.578444386296482],
+                  [106.02491294356828, 20.578444386296482],
+                  [106.02491294356828, 20.578805978823144]]], null, false),
+            {
+              "landcover": 2,
+              "system:index": "4"
+            }),
+        ee.Feature(
+            ee.Geometry.Polygon(
+                [[[106.05473984223069, 20.61107313997631],
+                  [106.05473984223069, 20.609466395571506],
+                  [106.05697144013108, 20.609466395571506],
+                  [106.05697144013108, 20.61107313997631]]], null, false),
+            {
+              "landcover": 2,
+              "system:index": "5"
+            }),
+        ee.Feature(
+            ee.Geometry.Polygon(
+                [[[105.94117772463308, 19.816112171143686],
+                  [105.94117772463308, 19.809006165057813],
+                  [105.95147740725027, 19.809006165057813],
+                  [105.95147740725027, 19.816112171143686]]], null, false),
+            {
+              "landcover": 2,
+              "system:index": "6"
+            }),
+        ee.Feature(
+            ee.Geometry.Polygon(
+                [[[105.95697057131277, 19.857772813553364],
+                  [105.95697057131277, 19.849376974382608],
+                  [105.96624028566823, 19.849376974382608],
+                  [105.96624028566823, 19.857772813553364]]], null, false),
+            {
+              "landcover": 2,
+              "system:index": "7"
+            }),
+        ee.Feature(
+            ee.Geometry.Polygon(
+                [[[105.8213580835198, 19.81223620718459],
+                  [105.8213580835198, 19.808521653081325],
+                  [105.82255971315847, 19.808521653081325],
+                  [105.82255971315847, 19.81223620718459]]], null, false),
+            {
+              "landcover": 2,
+              "system:index": "8"
+            }),
+        ee.Feature(
+            ee.Geometry.Polygon(
+                [[[105.92229497316823, 19.78300193745876],
+                  [105.92229497316823, 19.781063564079243],
+                  [105.92452657106863, 19.781063564079243],
+                  [105.92452657106863, 19.78300193745876]]], null, false),
+            {
+              "landcover": 2,
+              "system:index": "9"
+            }),
+        ee.Feature(
+            ee.Geometry.Polygon(
+                [[[105.6882800189492, 19.878522121652164],
+                  [105.6882800189492, 19.876746348193013],
+                  [105.69094077029197, 19.876746348193013],
+                  [105.69094077029197, 19.878522121652164]]], null, false),
+            {
+              "landcover": 2,
+              "system:index": "10"
             })]),
     vOther = 
     /* color: #0000ff */
@@ -249,9 +470,8 @@ var roi = /* color: #d63000 */ee.Geometry.Point([105.90647172010802, 20.53874275
               "system:index": "1"
             })]);
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
-
 // ==========================================
-// ÉTAPE 2 : PRÉPARATION DE L'IMAGE
+// ÉTAPE 2 : PRÉPARATION DE L'IMAGE ET INDICES
 // ==========================================
 // Chargement de l'image Landsat 8 (Collection 2)
 var image = ee.Image(ee.ImageCollection('LANDSAT/LC08/C02/T1_L2')
@@ -260,14 +480,21 @@ var image = ee.Image(ee.ImageCollection('LANDSAT/LC08/C02/T1_L2')
   .sort('CLOUD_COVER')
   .first());
 
-// Calcul du NDVI (Végétation)
+// Application des 3 équations mathématiques de la présentation :
+// 1. NDVI pour la végétation
 var ndvi = image.normalizedDifference(['SR_B5', 'SR_B4']).rename('NDVI');
 
-// Ajout de l'indice NDVI à l'image originale
-var imageWithIndices = image.addBands(ndvi);
+// 2. NDCI pour le charbon
+var ndci = image.normalizedDifference(['SR_B6', 'SR_B5']).rename('NDCI');
 
-// On sélectionne les bandes utiles pour l'algorithme
-var bands = ['SR_B2', 'SR_B3', 'SR_B4', 'SR_B5', 'SR_B6', 'SR_B7', 'NDVI'];
+// 3. BAI pour les surfaces artificielles
+var bai = image.normalizedDifference(['SR_B2', 'SR_B5']).rename('BAI');
+
+// Ajout des 3 indices classiques à l'image originale
+var imageWithIndices = image.addBands([ndvi, ndci, bai]);
+
+// On intègre strictement ces 3 indices pour la suite de l'algorithme
+var bands = ['SR_B2', 'SR_B3', 'SR_B4', 'SR_B5', 'SR_B6', 'SR_B7', 'NDVI', 'NDCI', 'BAI'];
 
 // ==========================================
 // ÉTAPE 3 : SEGMENTATION SNIC (OBIA)
@@ -275,72 +502,16 @@ var bands = ['SR_B2', 'SR_B3', 'SR_B4', 'SR_B5', 'SR_B6', 'SR_B7', 'NDVI'];
 // Création d'une grille de points de départ pour la segmentation
 var seeds = ee.Algorithms.Image.Segmentation.seedGrid(36); 
 
-// Lancement de l'algorithme SNIC
+// Lancement de l'algorithme SNIC (segmentation)
 var snic = ee.Algorithms.Image.Segmentation.SNIC({
-  image: imageWithIndices.select(bands),
-  size: 15,          // Taille moyenne des superpixels (ajustable)
-  compactness: 1,    // Forme des objets
-  connectivity: 8,   // Connexion entre les pixels
+  image: imageWithIndices.select(bands), // L'image segmentée contient maintenant nos 3 indices !
+  size: 15,          
+  compactness: 1,    
+  connectivity: 8,   
   neighborhoodSize: 256,
   seeds: seeds
 });
 
 // Le SNIC crée des bandes avec le suffixe '_mean' (la moyenne des pixels dans un objet)
-// On extrait uniquement ces bandes moyennées pour la suite
 var objectImage = snic.select('.*_mean');
 var objectBands = objectImage.bandNames();
-
-// ==========================================
-// ÉTAPE 4 : MACHINE LEARNING (RANDOM FOREST)
-// ==========================================
-// 4a. Fusion des polygones d'entraînement
-var trainingFeatures = tWater.merge(tCity).merge(tForest).merge(tOther);
-
-// 4b. Extraction des valeurs de l'image segmentée pour chaque polygone
-var trainingData = objectImage.sampleRegions({
-  collection: trainingFeatures,
-  properties: ['landcover'],
-  scale: 30
-});
-
-// 4c. Entraînement du classifieur Random Forest (avec 50 arbres)
-var classifier = ee.Classifier.smileRandomForest(50).train({
-  features: trainingData,
-  classProperty: 'landcover',
-  inputProperties: objectBands
-});
-
-// 4d. Application du modèle sur toute l'image segmentée
-var classified = objectImage.classify(classifier);
-
-// ==========================================
-// ÉTAPE 5 : MATRICE DE CONFUSION & PRÉCISION
-// ==========================================
-// Fusion des polygones de validation
-var validationFeatures = vWater.merge(vCity).merge(vForest).merge(vOther);
-
-// Extraction des prédictions de l'IA sur ces zones de validation
-var validationData = classified.sampleRegions({
-  collection: validationFeatures,
-  properties: ['landcover'],
-  scale: 30,
-});
-
-// Calcul et affichage de la précision
-var testAccuracy = validationData.errorMatrix('landcover', 'classification');
-print('Matrice de confusion : ', testAccuracy);
-print('Précision globale (Overall Accuracy) : ', testAccuracy.accuracy());
-
-// ==========================================
-// ÉTAPE 6 : AFFICHAGE SUR LA CARTE
-// ==========================================
-Map.centerObject(roi, 11);
-
-// Affichage 1 : Image originale (vraies couleurs)
-Map.addLayer(image, {bands: ['SR_B4', 'SR_B3', 'SR_B2'], min: 0, max: 20000}, 'Image Originale RGB', false);
-
-// Affichage 2 : Les contours de la segmentation SNIC (désactivé par défaut)
-Map.addLayer(snic.randomVisualizer(), null, 'Segmentation SNIC (Objets)', false); 
-
-// Affichage 3 : Le résultat de la classification Machine Learning
-Map.addLayer(classified, {min: 0, max: 3, palette: ['green', 'red', 'blue', 'yellow']}, 'Classification RF (OBIA)');
