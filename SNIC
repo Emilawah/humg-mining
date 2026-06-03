@@ -1,85 +1,112 @@
-// 1. Ton point d'intérêt et l'image Landsat 8 (Collection 2 - Level 2)
-var roi = ee.Geometry.Point([105.69, 20.30]);
+// ==========================================
+// ÉTAPE 1 : DÉFINITION DES DONNÉES (GÉOMÉTRIES)
+// ==========================================
+// Point central de la zone d'étude
+var roi = ee.Geometry.Point([105.95, 20.25]);
 
-var image = ee.ImageCollection('LANDSAT/LC08/C02/T1_L2')
+// Données d'entraînement (Training Data) - Exemples simplifiés
+var tForest = ee.FeatureCollection([ee.Feature(ee.Geometry.Polygon([[[105.88, 20.25], [105.88, 20.24], [105.89, 20.24], [105.89, 20.25]]]), {"landcover": 0})]);
+var tCity   = ee.FeatureCollection([ee.Feature(ee.Geometry.Polygon([[[105.96, 20.25], [105.96, 20.24], [105.97, 20.24], [105.97, 20.25]]]), {"landcover": 1})]);
+var tWater  = ee.FeatureCollection([ee.Feature(ee.Geometry.Polygon([[[105.94, 20.26], [105.94, 20.25], [105.95, 20.25], [105.95, 20.26]]]), {"landcover": 2})]);
+var tOther  = ee.FeatureCollection([ee.Feature(ee.Geometry.Polygon([[[105.94, 20.23], [105.94, 20.22], [105.95, 20.22], [105.95, 20.23]]]), {"landcover": 3})]);
+
+// Données de validation (Validation Data) - Exemples simplifiés
+var vForest = ee.FeatureCollection([ee.Feature(ee.Geometry.Polygon([[[105.79, 20.01], [105.79, 20.00], [105.80, 20.00], [105.80, 20.01]]]), {"landcover": 0})]);
+var vCity   = ee.FeatureCollection([ee.Feature(ee.Geometry.Polygon([[[105.96, 20.24], [105.96, 20.23], [105.97, 20.23], [105.97, 20.24]]]), {"landcover": 1})]);
+var vWater  = ee.FeatureCollection([ee.Feature(ee.Geometry.Polygon([[[105.55, 20.08], [105.55, 20.07], [105.56, 20.07], [105.56, 20.08]]]), {"landcover": 2})]);
+var vOther  = ee.FeatureCollection([ee.Feature(ee.Geometry.Polygon([[[105.61, 20.09], [105.61, 20.08], [105.62, 20.08], [105.62, 20.09]]]), {"landcover": 3})]);
+
+// ==========================================
+// ÉTAPE 2 : PRÉPARATION DE L'IMAGE
+// ==========================================
+// Chargement de l'image Landsat 8 (Collection 2)
+var image = ee.Image(ee.ImageCollection('LANDSAT/LC08/C02/T1_L2')
   .filterBounds(roi)
   .filterDate('2016-05-01', '2016-06-30')
   .sort('CLOUD_COVER')
-  .first();
+  .first());
 
-// (Optionnel mais recommandé par ton schéma) : Calcul des indices avant segmentation
-// Exemple avec le NDVI. Tu pourras ajouter les formules du NDCI et BAI ici plus tard.
+// Calcul du NDVI (Végétation)
 var ndvi = image.normalizedDifference(['SR_B5', 'SR_B4']).rename('NDVI');
+
+// Ajout de l'indice NDVI à l'image originale
 var imageWithIndices = image.addBands(ndvi);
 
-// Les bandes sur lesquelles l'algorithme va travailler
+// On sélectionne les bandes utiles pour l'algorithme
 var bands = ['SR_B2', 'SR_B3', 'SR_B4', 'SR_B5', 'SR_B6', 'SR_B7', 'NDVI'];
 
-// ---------------------------------------------------------
-// 2. SEGMENTATION AVEC L'ALGORITHME SNIC
-// ---------------------------------------------------------
-// Création d'une grille de points pour initialiser la segmentation
+// ==========================================
+// ÉTAPE 3 : SEGMENTATION SNIC (OBIA)
+// ==========================================
+// Création d'une grille de points de départ pour la segmentation
 var seeds = ee.Algorithms.Image.Segmentation.seedGrid(36); 
 
+// Lancement de l'algorithme SNIC
 var snic = ee.Algorithms.Image.Segmentation.SNIC({
   image: imageWithIndices.select(bands),
-  size: 15,          // Taille moyenne désirée des "superpixels"
-  compactness: 1,    // Forme des objets (plus c'est élevé, plus c'est carré)
-  connectivity: 8,   // Comment les pixels sont connectés
+  size: 15,          // Taille moyenne des superpixels (ajustable)
+  compactness: 1,    // Forme des objets
+  connectivity: 8,   // Connexion entre les pixels
   neighborhoodSize: 256,
   seeds: seeds
 });
 
-// Le SNIC crée de nouvelles bandes avec la moyenne des pixels pour chaque objet (suffixe '_mean')
-// On sélectionne uniquement ces bandes moyennées pour la suite
+// Le SNIC crée des bandes avec le suffixe '_mean' (la moyenne des pixels dans un objet)
+// On extrait uniquement ces bandes moyennées pour la suite
 var objectImage = snic.select('.*_mean');
-var objectBands = objectImage.bandNames(); // ex: 'SR_B2_mean', 'NDVI_mean'...
+var objectBands = objectImage.bandNames();
 
-// ---------------------------------------------------------
-// 3. MACHINE LEARNING SUR LES OBJETS (OBIA)
-// ---------------------------------------------------------
-// Fusion des classes pour l'entraînement
-var classNames = tWater.merge(tCity).merge(tForest).merge(tOther);
+// ==========================================
+// ÉTAPE 4 : MACHINE LEARNING (RANDOM FOREST)
+// ==========================================
+// 4a. Fusion des polygones d'entraînement
+var trainingFeatures = tWater.merge(tCity).merge(tForest).merge(tOther);
 
-// Échantillonnage sur l'image segmentée (les objets) au lieu des pixels bruts
-var training = objectImage.sampleRegions({
-  collection: classNames,
+// 4b. Extraction des valeurs de l'image segmentée pour chaque polygone
+var trainingData = objectImage.sampleRegions({
+  collection: trainingFeatures,
   properties: ['landcover'],
   scale: 30
 });
 
-// Entraînement du classifieur (tu peux remplacer smileCart par smileRandomForest(50) pour comparer)
-var classifier = ee.Classifier.smileCart().train({
-  features: training,
+// 4c. Entraînement du classifieur Random Forest (avec 50 arbres)
+var classifier = ee.Classifier.smileRandomForest(50).train({
+  features: trainingData,
   classProperty: 'landcover',
   inputProperties: objectBands
 });
 
-// Lancement de la classification sur l'image segmentée
+// 4d. Application du modèle sur toute l'image segmentée
 var classified = objectImage.classify(classifier);
 
-// ---------------------------------------------------------
-// 4. AFFICHAGE SUR LA CARTE
-// ---------------------------------------------------------
-Map.centerObject(roi, 12);
-Map.addLayer(image, {bands: ['SR_B4', 'SR_B3', 'SR_B2'], min: 0, max: 20000}, 'Image Originale RGB');
+// ==========================================
+// ÉTAPE 5 : MATRICE DE CONFUSION & PRÉCISION
+// ==========================================
+// Fusion des polygones de validation
+var validationFeatures = vWater.merge(vCity).merge(vForest).merge(vOther);
 
-// Affiche les contours créés par le SNIC (désactivé par défaut pour ne pas surcharger)
-Map.addLayer(snic.randomVisualizer(), null, 'Clusters SNIC (Objets)', false); 
-
-Map.addLayer(classified, {min: 0, max: 3, palette: ['blue', 'red', 'green','yellow']}, 'Classification OBIA');
-
-// ---------------------------------------------------------
-// 5. TESTS DE PRÉCISION (MATRICE DE CONFUSION)
-// ---------------------------------------------------------
-var valNames = vWater.merge(vCity).merge(vForest).merge(vOther);
-
-var validation = classified.sampleRegions({
-  collection: valNames,
+// Extraction des prédictions de l'IA sur ces zones de validation
+var validationData = classified.sampleRegions({
+  collection: validationFeatures,
   properties: ['landcover'],
   scale: 30,
 });
 
-var testAccuracy = validation.errorMatrix('landcover', 'classification');
-print('Matrice de confusion OBIA : ', testAccuracy);
-print('Précision globale OBIA : ', testAccuracy.accuracy());
+// Calcul et affichage de la précision
+var testAccuracy = validationData.errorMatrix('landcover', 'classification');
+print('Matrice de confusion : ', testAccuracy);
+print('Précision globale (Overall Accuracy) : ', testAccuracy.accuracy());
+
+// ==========================================
+// ÉTAPE 6 : AFFICHAGE SUR LA CARTE
+// ==========================================
+Map.centerObject(roi, 11);
+
+// Affichage 1 : Image originale (vraies couleurs)
+Map.addLayer(image, {bands: ['SR_B4', 'SR_B3', 'SR_B2'], min: 0, max: 20000}, 'Image Originale RGB', false);
+
+// Affichage 2 : Les contours de la segmentation SNIC (désactivé par défaut)
+Map.addLayer(snic.randomVisualizer(), null, 'Segmentation SNIC (Objets)', false); 
+
+// Affichage 3 : Le résultat de la classification Machine Learning
+Map.addLayer(classified, {min: 0, max: 3, palette: ['blue', 'red', 'green', 'yellow']}, 'Classification RF (OBIA)');
