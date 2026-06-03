@@ -805,8 +805,8 @@ var trainingData = objectImage.sampleRegions({
   scale: 30
 });
 
-// 4c. Entraînement du classifieur Random Forest (avec 50 arbres) 
-var classifier = ee.Classifier.smileRandomForest(50).train({
+// 4c. Entraînement du classifieur CART
+var classifier = ee.Classifier.smileCart().train({
   features: trainingData,
   classProperty: 'landcover',
   inputProperties: objectBands
