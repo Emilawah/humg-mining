@@ -44,7 +44,7 @@ var radAfter  = radCollection.filterDate(dateAfterStart, dateAfterEnd).mean().cl
 // ==========================================
 Map.centerObject(roi, 14);
 
-// Paramètres visuels adaptés aux valeurs brutes (plus simple et sans bug)
+// Paramètres visuels adaptés aux valeurs brutes
 var optVis = {bands: ['B4', 'B3', 'B2'], min: 0, max: 3000}; // Échelle classique pour S2 TOA
 var radVis = {min: -20, max: 0}; // Échelle pour ton Radar
 
