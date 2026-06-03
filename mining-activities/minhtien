@@ -1,0 +1,53 @@
+// ==========================================
+// 1. DEFINE TIMES 
+// ==========================================
+var dateBeforeStart = '2016-05-01';
+var dateBeforeEnd   = '2019-05-31';
+
+var dateAfterStart  = '2019-09-01';
+var dateAfterEnd    = '2021-12-31';
+
+// ==========================================
+// 2. OPTIC (Sentinel-2) - Version Simplifiée
+// ==========================================
+// Chargement de la collection optique brute filtrée par zone et nuages
+var optCollection = ee.ImageCollection("COPERNICUS/S2_HARMONIZED")
+  .filterBounds(roi)
+  .filter(ee.Filter.lt('CLOUDY_PIXEL_PERCENTAGE', 20));
+
+// Création de l'image médiane (le .median() élimine naturellement les nuages restants)
+var optBefore = optCollection.filterDate(dateBeforeStart, dateBeforeEnd).median().clip(roi);
+var optAfter  = optCollection.filterDate(dateAfterStart, dateAfterEnd).median().clip(roi);
+
+// ==========================================
+// 3. RADAR (Sentinel-1 VV) - Identique à ton exemple
+// ==========================================
+var radCollection = ee.ImageCollection('COPERNICUS/S1_GRD')
+  .filterBounds(roi)
+  .filter(ee.Filter.listContains('transmitterReceiverPolarisation', 'VV'))
+  .filter(ee.Filter.eq('instrumentMode', 'IW'))
+  .select('VV')
+  .map(function(image) {
+    var edge = image.lt(-30.0);
+    var maskedImage = image.mask().and(edge.not());
+    return image.updateMask(maskedImage);
+  });
+
+var radBefore = radCollection.filterDate(dateBeforeStart, dateBeforeEnd).mean().clip(roi);
+var radAfter  = radCollection.filterDate(dateAfterStart, dateAfterEnd).mean().clip(roi);
+
+// ==========================================
+// 4. MAP DISPLAY
+// ==========================================
+Map.centerObject(roi, 14);
+
+// Paramètres visuels adaptés aux valeurs brutes (plus simple et sans bug)
+var optVis = {bands: ['B4', 'B3', 'B2'], min: 0, max: 3000}; // Échelle classique pour S2 TOA
+var radVis = {min: -20, max: 0}; // Échelle pour ton Radar
+
+// Ajout des couches (Les couches 'Before' sont masquées par défaut)
+Map.addLayer(optBefore, optVis, '1. OPTIC - Before (2016-2019)', false);
+Map.addLayer(optAfter, optVis, '2. OPTIC - After (2019-2021)', true);
+
+Map.addLayer(radBefore, radVis, '3. RADAR VV - Before (2016-2019)', false);
+Map.addLayer(radAfter, radVis, '4. RADAR VV - After (2019-2021)', false);
