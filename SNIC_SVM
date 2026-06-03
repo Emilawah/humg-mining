@@ -805,8 +805,12 @@ var trainingData = objectImage.sampleRegions({
   scale: 30
 });
 
-// 4c. Entraînement du classifieur CART
-var classifier = ee.Classifier.smileCart().train({
+// 4c. Entraînement du classifieur SVM
+var classifier = ee.Classifier.libsvm({
+  kernelType: 'RBF', // Le noyau Radial Basis Function est très efficace pour les images satellites
+  gamma: 0.5,
+  cost: 10
+}).train({
   features: trainingData,
   classProperty: 'landcover',
   inputProperties: objectBands
