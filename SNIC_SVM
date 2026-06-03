@@ -793,7 +793,7 @@ var objectImage = snic.select('.*_mean');
 var objectBands = objectImage.bandNames();
 
 // ==========================================
-// ÉTAPE 4 : MACHINE LEARNING (RANDOM FOREST)
+// ÉTAPE 4 : MACHINE LEARNING (SVM)
 // ==========================================
 // 4a. Fusion des polygones d'entraînement
 var trainingFeatures = tWater.merge(tCity).merge(tForest).merge(tOther);
