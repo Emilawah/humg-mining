@@ -1,0 +1,85 @@
+// 1. Ton point d'intérêt et l'image Landsat 8 (Collection 2 - Level 2)
+var roi = ee.Geometry.Point([105.69, 20.30]);
+
+var image = ee.ImageCollection('LANDSAT/LC08/C02/T1_L2')
+  .filterBounds(roi)
+  .filterDate('2016-05-01', '2016-06-30')
+  .sort('CLOUD_COVER')
+  .first();
+
+// (Optionnel mais recommandé par ton schéma) : Calcul des indices avant segmentation
+// Exemple avec le NDVI. Tu pourras ajouter les formules du NDCI et BAI ici plus tard.
+var ndvi = image.normalizedDifference(['SR_B5', 'SR_B4']).rename('NDVI');
+var imageWithIndices = image.addBands(ndvi);
+
+// Les bandes sur lesquelles l'algorithme va travailler
+var bands = ['SR_B2', 'SR_B3', 'SR_B4', 'SR_B5', 'SR_B6', 'SR_B7', 'NDVI'];
+
+// ---------------------------------------------------------
+// 2. SEGMENTATION AVEC L'ALGORITHME SNIC
+// ---------------------------------------------------------
+// Création d'une grille de points pour initialiser la segmentation
+var seeds = ee.Algorithms.Image.Segmentation.seedGrid(36); 
+
+var snic = ee.Algorithms.Image.Segmentation.SNIC({
+  image: imageWithIndices.select(bands),
+  size: 15,          // Taille moyenne désirée des "superpixels"
+  compactness: 1,    // Forme des objets (plus c'est élevé, plus c'est carré)
+  connectivity: 8,   // Comment les pixels sont connectés
+  neighborhoodSize: 256,
+  seeds: seeds
+});
+
+// Le SNIC crée de nouvelles bandes avec la moyenne des pixels pour chaque objet (suffixe '_mean')
+// On sélectionne uniquement ces bandes moyennées pour la suite
+var objectImage = snic.select('.*_mean');
+var objectBands = objectImage.bandNames(); // ex: 'SR_B2_mean', 'NDVI_mean'...
+
+// ---------------------------------------------------------
+// 3. MACHINE LEARNING SUR LES OBJETS (OBIA)
+// ---------------------------------------------------------
+// Fusion des classes pour l'entraînement
+var classNames = tWater.merge(tCity).merge(tForest).merge(tOther);
+
+// Échantillonnage sur l'image segmentée (les objets) au lieu des pixels bruts
+var training = objectImage.sampleRegions({
+  collection: classNames,
+  properties: ['landcover'],
+  scale: 30
+});
+
+// Entraînement du classifieur (tu peux remplacer smileCart par smileRandomForest(50) pour comparer)
+var classifier = ee.Classifier.smileCart().train({
+  features: training,
+  classProperty: 'landcover',
+  inputProperties: objectBands
+});
+
+// Lancement de la classification sur l'image segmentée
+var classified = objectImage.classify(classifier);
+
+// ---------------------------------------------------------
+// 4. AFFICHAGE SUR LA CARTE
+// ---------------------------------------------------------
+Map.centerObject(roi, 12);
+Map.addLayer(image, {bands: ['SR_B4', 'SR_B3', 'SR_B2'], min: 0, max: 20000}, 'Image Originale RGB');
+
+// Affiche les contours créés par le SNIC (désactivé par défaut pour ne pas surcharger)
+Map.addLayer(snic.randomVisualizer(), null, 'Clusters SNIC (Objets)', false); 
+
+Map.addLayer(classified, {min: 0, max: 3, palette: ['blue', 'red', 'green','yellow']}, 'Classification OBIA');
+
+// ---------------------------------------------------------
+// 5. TESTS DE PRÉCISION (MATRICE DE CONFUSION)
+// ---------------------------------------------------------
+var valNames = vWater.merge(vCity).merge(vForest).merge(vOther);
+
+var validation = classified.sampleRegions({
+  collection: valNames,
+  properties: ['landcover'],
+  scale: 30,
+});
+
+var testAccuracy = validation.errorMatrix('landcover', 'classification');
+print('Matrice de confusion OBIA : ', testAccuracy);
+print('Précision globale OBIA : ', testAccuracy.accuracy());
