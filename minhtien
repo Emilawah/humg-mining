@@ -2,7 +2,7 @@
 var roi = ee.FeatureCollection("projects/humg-mining/assets/Namao_minhtien");
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 // ==========================================
-// 1. DÉFINITION DES PÉRIODES DE L'ÉTUDE
+// 1. DEFINE TIMES 
 // ==========================================
 var dateBeforeStart = '2016-05-01';
 var dateBeforeEnd   = '2019-05-31';
@@ -11,7 +11,7 @@ var dateAfterStart  = '2019-09-01';
 var dateAfterEnd    = '2021-12-31';
 
 // ==========================================
-// 2. TRAITEMENT OPTIQUE (Sentinel-2)
+// 2. OPTIC (Sentinel-2)
 // ==========================================
 // Fonction pour masquer les nuages sur Sentinel-2
 function maskS2clouds(image) {
@@ -34,7 +34,7 @@ var optBefore = optCollection.filterDate(dateBeforeStart, dateBeforeEnd).median(
 var optAfter  = optCollection.filterDate(dateAfterStart, dateAfterEnd).median().clip(roi);
 
 // ==========================================
-// 3. TRAITEMENT RADAR (Sentinel-1 VV)
+// 3. RADAR (Sentinel-1 VV)
 // ==========================================
 // Chargement de la collection radar
 var radCollection = ee.ImageCollection('COPERNICUS/S1_GRD')
@@ -53,7 +53,7 @@ var radBefore = radCollection.filterDate(dateBeforeStart, dateBeforeEnd).mean().
 var radAfter  = radCollection.filterDate(dateAfterStart, dateAfterEnd).mean().clip(roi);
 
 // ==========================================
-// 4. AFFICHAGE SUR LA CARTE
+// 4. MAP DISPLAY
 // ==========================================
 Map.centerObject(roi, 14);
 
