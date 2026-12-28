@@ -84,22 +84,22 @@ def compute_change(mask_t1, mask_t2):
     """
     Calcule la carte de changement.
     Retourne :
-        expansion  (1 = nouvelles constructions)
-        demolition (1 = bâtiments disparus)
-        stable     (1 = bâti présent aux deux dates)
+        expansion  (1 = nouvelles zones de mine)
+        reduction (1 = zones de mine disparues)
+        stable     (1 = mine présente aux deux dates)
     """
     diff       = mask_t2.astype(int) - mask_t1.astype(int)
     expansion  = (diff ==  1).astype(np.uint8)
-    demolition = (diff == -1).astype(np.uint8)
+    reduction = (diff == -1).astype(np.uint8)
     stable     = ((mask_t1 == 1) & (mask_t2 == 1)).astype(np.uint8)
-    return expansion, demolition, stable
+    return expansion, reduction, stable
 
 
-def print_stats(expansion, demolition, stable, profile):
+def print_stats(expansion, reduction, stable, profile):
     """Affiche les statistiques de changement."""
     print("\n── Statistiques ──────────────────────")
     print(f"  Pixels expansion  : {expansion.sum():>10,}")
-    print(f"  Pixels démolition : {demolition.sum():>10,}")
+    print(f"  Pixels réduction : {reduction.sum():>10,}")
     print(f"  Pixels stables    : {stable.sum():>10,}")
 
     # Surface si on connaît la résolution (en mètres)
@@ -108,16 +108,16 @@ def print_stats(expansion, demolition, stable, profile):
         px  = res ** 2
         print(f"\n  Résolution pixel  : {res:.1f} m")
         print(f"  Surface expansion : {expansion.sum() * px / 1e4:,.1f} ha")
-        print(f"  Surface démolition: {demolition.sum() * px / 1e4:,.1f} ha")
+        print(f"  Surface réduction: {reduction.sum() * px / 1e4:,.1f} ha")
     except Exception:
         pass
     print("──────────────────────────────────────\n")
 
 
-def visualize(mask_t1, mask_t2, expansion, demolition, stable, out_path):
+def visualize(mask_t1, mask_t2, expansion, reduction, stable, out_path):
     """Génère et sauvegarde la figure de comparaison."""
     fig, axes = plt.subplots(1, 3, figsize=(18, 6))
-    fig.suptitle("Détection de changement urbain — U-Net", fontsize=14)
+    fig.suptitle("Détection de changement minier — U-Net", fontsize=14)
 
     axes[0].imshow(mask_t1, cmap="gray", vmin=0, vmax=1)
     axes[0].set_title("Masque T1 (avant)")
@@ -131,7 +131,7 @@ def visualize(mask_t1, mask_t2, expansion, demolition, stable, out_path):
     rgb = np.zeros((*mask_t1.shape, 3), dtype=np.uint8)
     rgb[stable     == 1] = [160, 160, 160]   # gris  = stable
     rgb[expansion  == 1] = [220,  50,  50]   # rouge = expansion
-    rgb[demolition == 1] = [ 50,  50, 220]   # bleu  = démolition
+    rgb[reduction == 1] = [ 50,  50, 220]   # bleu  = réduction
 
     axes[2].imshow(rgb)
     axes[2].set_title("Carte de changement")
@@ -139,7 +139,7 @@ def visualize(mask_t1, mask_t2, expansion, demolition, stable, out_path):
 
     patches = [
         mpatches.Patch(color=(220/255, 50/255, 50/255), label="Expansion"),
-        mpatches.Patch(color=(50/255, 50/255, 220/255), label="Démolition"),
+        mpatches.Patch(color=(50/255, 50/255, 220/255), label="Réduction"),
         mpatches.Patch(color=(160/255, 160/255, 160/255), label="Stable"),
     ]
     axes[2].legend(handles=patches, loc="lower right", fontsize=9)
@@ -161,26 +161,26 @@ def main():
     # 2. Inférence T1 et T2
     print(f"Inférence sur {T1_PATH}...")
     mask_t1, profile, prob_t1 = run_inference(T1_PATH, model, device, THRESHOLD)
-    print(f"  → {mask_t1.sum():,} pixels bâtis détectés")
+    print(f"  → {mask_t1.sum():,} pixels de mine détectés")
 
     print(f"Inférence sur {T2_PATH}...")
     mask_t2, _, prob_t2 = run_inference(T2_PATH, model, device, THRESHOLD)
-    print(f"  → {mask_t2.sum():,} pixels bâtis détectés")
+    print(f"  → {mask_t2.sum():,} pixels de mine détectés")
 
     # 3. Sauvegarder les masques individuels
     save_geotiff(mask_t1, profile, os.path.join(OUTPUT_DIR, "mask_T1.tif"))
     save_geotiff(mask_t2, profile, os.path.join(OUTPUT_DIR, "mask_T2.tif"))
 
     # 4. Détection de changement
-    expansion, demolition, stable = compute_change(mask_t1, mask_t2)
-    print_stats(expansion, demolition, stable, profile)
+    expansion, reduction, stable = compute_change(mask_t1, mask_t2)
+    print_stats(expansion, reduction, stable, profile)
 
     # 5. Sauvegarder la carte d'expansion (à uploader dans GEE)
     save_geotiff(expansion, profile, os.path.join(OUTPUT_DIR, "expansion_map.tif"))
 
     # 6. Visualisation
     visualize(
-        mask_t1, mask_t2, expansion, demolition, stable,
+        mask_t1, mask_t2, expansion, reduction, stable,
         os.path.join(OUTPUT_DIR, "changement_visualisation.png")
     )
 
